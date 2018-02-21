@@ -1,0 +1,44 @@
+### Apache
+
+| Files  | Location |
+| ------ | -------- |
+| Config | `/etc/apache2/sites-available/000-default.conf` -> `/usr/local/NMA-API-ETL/install/config/apache/000-default.conf` |
+| Binary | `/etc/apache2` |
+| Logs   | `/var/log/apache2` |
+
+### Tomcat
+
+| Files  | Location |
+| ------ | -------- |
+| Config | `/var/lib/tomcat8` |
+| Binary | `/etc/tomcat8` |
+| Logs   | `/var/log/tomcat8` |
+
+### Solr
+
+| Files  | Location |
+| ------ | -------- |
+| Binary | `/opt/solr` |
+| Data   | `/var/solr` |
+| Logs   | `/var/solr/logs` |
+
+### Calabash
+
+| Files  | Location |
+| ------ | -------- |
+| Binary | `/usr/local/xmlcalabash` |
+
+### ETL
+
+| Files  | Location |
+| ------ | -------- |
+| App    | `/usr/local/NMA-API-ETL` (git clone) |
+| Binary | `/var/lib/tomcat8/webapps/xproc-z` |
+| Config | `/etc/tomcat8/Catalina/localhost/xproc-z.xml` -> `/usr/local/NMA-API-ETL/install/config/tomcat/xproc-z.xml` |
+
+### API shim
+
+| Files  | Location |
+| ------ | -------- |
+| App    | `/etc/xproc-z/NMA-API` (git clone) |
+| Binary | `/etc/xproc-z` |
