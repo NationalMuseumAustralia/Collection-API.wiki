@@ -7,6 +7,6 @@ This home page should be aimed chiefly at newbies. It should briefly say what th
 - Explore the NMA's data with the API explorer
 - API technical documentation
 - Example code for using the API
-- API development; roadmap, issues, source code
+- API development; [technical spec](../NMA-Collection-API---Technical-Specification), roadmap, issues, source code
 - Get involved!
 - anything else?
