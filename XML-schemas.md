@@ -18,20 +18,20 @@
 
 ## Parties
 
-|field|description|
-|-----|-----------|
-|IRN||
-|SummaryData|Is this useful? If not remove|
-|NamPartyType||
+|field|description|useful?|
+|-----|-----------|-------|
+|IRN|party id|yes|
+|SummaryData|Is this useful? If not remove|?|
+|NamPartyType|"Person" or "Organisation"|yes|
 |(when record type is person)||
-|NamFirst||
-|NamMiddle||
-|NamLast||
-|NamFullName||
-|NamOtherNames_tab|(container element)|
-|► NamOtherName||
+|NamFirst||yes|
+|NamMiddle|||yes|
+|NamLast|||yes|
+|NamFullName|||yes|
+|NamOtherNames_tab|(container element)|yes|
+|► NamOtherName||yes|
 |(when type is organisation)|
-|NamOrganisation||
+|NamOrganisation||yes|
 
 ## Objects
 |field|description|
