@@ -67,9 +67,120 @@ Potential future enhancements:
 
 # 4. Functional requirements
 
-## MVP (Minimum Viable Product) for initial Public API release
+## MVP (Minimum Viable Product) for initial Public API release (March 2018)
 
-TODO
+Data sources
+* EMu & Piction: weekly full reindex
+* Ability to make ad hoc record pull-downs
+
+Data scope
+* NMA records released for Public API:
+ * Object & Narrative records are included, where API field contains "public"
+ * Restricted objects are excluded, e.g. indigenous content
+ * Multimedia/parties/sites records are included, where they are linked to a public released object or narrative record
+ * Multimedia files are included, where the linked object record contains a valid licence (PD/CC-BY/CC-BY-NC)
+
+Search 
+* Free-text using keywords
+* Boolean operators
+* Limit by object type
+* Limit by custom fields: eg. title, object type, date, image list
+
+Search results
+* Ordering: by relevance only
+* Result count
+* Pagination: limit, offset
+* Parent/child records: duplicated in results
+
+Output
+* JSON format
+* Related objects: excluded
+* Nested objects: IDs only
+* Image URLs: thumbnail, preview, hi-res
+* Basic image metadata
+* Dates: in IS8601 format in UTC timezone (e.g. date, created, modified)
+* Error details
+
+Architecture
+* Metadata standards: Linked Art, and a simplified, Dublin Core-based schema [what for specimens?] [what about field qualifiers]
+* Hosted: on NMA servers, with scaling strategy defined
+* Endpoints: `/object`, `/narrative`, https, IRNs used for IRI identifiers
+* API versioning: strategy defined
+* Authentication
+  * No authentication for basic usage: for users trying the API out - no key, usage is throttled by IP
+  * Access key authentication: automated API key signup via web form, usage throttled by key and IP (TBD)
+* Metrics: basic usage tracked
+
+Community portal
+* User documentation: 
+  * Endpoints: list, operations, parameters
+  * Sample records
+  * Getting started
+  * Delivery: github wiki
+* Email list
+* Issues: form to raise issue or provide feedback
+
+## Full Public API release (April 2018)
+
+Data sources
+* Daily updates
+* Changes to entity records trigger updates to all related object records
+
+Data scope
+* Trove licence scope
+
+Architecture
+* Endpoints: `/option`, `/party`, `/place`
+* API versioning: operational
+
+Search
+* Image metadata: has image, has hi-res, licence type
+* Limit by deleted status (for harvesting)
+* Limit by modified date range (incremental harvest)
+
+Search results
+* Ordering: customisable, e.g. relevance, title, type, date
+
+Output
+* XML
+* Related objects: full related records included (related objects, sub-narratives)
+* Nested objects: full nested record data (don't need additional calls)
+* Select custom fields only (rather than having to receive full records)
+
+## Internal API release (May 2018)
+
+Data scope
+* NMA records released for Internal API:
+ * Object & Narrative records are included, where API field contains "internal"
+ * Restricted objects are included, e.g. indigenous content
+ * Multimedia/parties/sites records are included, where they are linked to a public/internal released object or narrative record
+ * Multimedia files are included, where the linked object record contains a valid licence (PD/CC-BY/CC-BY-NC)
+
+Architecture
+* Authentication
+  * Access key authentication: manually created by NMA staff
+
+## Future possible enhancements
+
+Data scope
+* Geo location polygons for places
+* Flag whether is featured item
+* Event data combined (e.g. birth date AND place)
+* Semantic relationships
+* Narrative purpose
+
+Search
+* SPARQL endpoint
+* OAI-PMH harvest
+* Search by geo location - near location, within bounding polygon
+
+Output
+* CSV
+* NMA exhibition status: gallery, module
+
+Architecture
+* Authentication
+  * Communities can access community content by key scope
 
 # 5. Data requirements
 
