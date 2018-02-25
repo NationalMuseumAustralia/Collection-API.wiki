@@ -1,20 +1,20 @@
 ## SITES
-|field|description|
-|-----|-----------|
+|field|description|useful|
+|-----|-----------|------|
 |IRN | Emu record number|
-|SummaryData |Emu summary data. Is this useful? I think it isn’t and I might drop it, you’re better calculating your own without the commas if need be|
-|LocOcean_tab||
-|LocContinent_tab||
-|LocCountry_tab||
-|LocProvinceStateTerritory_tab||
-|LocDistrictCountyShire_tab||
-|LocTownship_tab||
-|LocNearestNamedPlace_tab||
-|LocSpecialGeographicUnit_tab||
-|LatCentroidLatitude0||
-|LatCentroidLongitude0||
-|LatCentroidLatitudeDec_tab||
-|LatCentroidLongitudeDec_tab||
+|SummaryData |Emu summary data. Is this useful? I think it isn’t and I might drop it, you’re better calculating your own without the commas if need be||
+|LocOcean_tab||yes|
+|LocContinent_tab||yes|
+|LocCountry_tab||yes|
+|LocProvinceStateTerritory_tab||yes|
+|LocDistrictCountyShire_tab||yes|
+|LocTownship_tab||yes|
+|LocNearestNamedPlace_tab||yes|
+|LocSpecialGeographicUnit_tab||yes|
+|LatCentroidLatitude0||yes?|
+|LatCentroidLongitude0||yes?|
+|LatCentroidLatitudeDec_tab||yes?|
+|LatCentroidLongitudeDec_tab||yes?|
 
 ## Parties
 
