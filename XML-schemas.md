@@ -102,24 +102,25 @@
 |► ProDateKey_tab||
 |AssDate|(container element)|
 |► AssDate0||
-|► AssDateType_tab,AssEarliestDate0||
+|► AssDateType_tab||
+|► AssEarliestDate0||
 |► AssLatestDate0||
 |► AssDateNotes_tab||
 |► AssDateKey_tab||
-|WebLinks=||
+|WebLinks|(container element)|
 |► NotText0||
 |► NotType_tab| List of notes of type ‘Web Link’ put into the objects ‘Notes’ tab|
 |HasEmuImage|If the record has at least one web released image|
-|Location=||
-|LocCurrentLocationRef.LocLevel1||
-|LocCurrentLocationRef.LocLevel2||
-|LocCurrentLocationRef.LocLevel3||
-|LocCurrentLocationRef.LocLevel4||
-| LocCurrentLocationRef.LocLevel5||
-|LocCurrentLocationRef.LocLevel6||
-| LocCurrentLocationRef.LocLevel7]| Location to seven levels|
+|Location|(container element)|
+|LocCurrentLocationRef .LocLevel1||
+|LocCurrentLocationRef .LocLevel2||
+|LocCurrentLocationRef .LocLevel3||
+|LocCurrentLocationRef .LocLevel4||
+|LocCurrentLocationRef .LocLevel5||
+|LocCurrentLocationRef .LocLevel6||
+|LocCurrentLocationRef .LocLevel7]| Location to seven levels|
 |CE|collection explorer|
-|AdmDateModified| Date the record was modified in Emu|
+|AdmDateModified|Date the record was modified in Emu|yes|
 |AdmPublishWebNoPassword| If the record is published on Collection Explorer. Use to determine if you should show a URL to the object on CE|
 |WebMedia|if images are attached it lists the details , can either be a 200x200px and a 640x640 or just a 200x200px. We could look at outputting higher res if it exists and people are in agreeance|
 
