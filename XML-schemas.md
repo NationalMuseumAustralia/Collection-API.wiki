@@ -64,9 +64,9 @@
 |AcsAPI_tab| Api Flags|
 |WebLargeImageReleased|If we should show 640x640 on CE, might have to investigate why we have this field and it’s function|
 |RelRelatedObjects|(container element)|
-|► RelRelatedObjectsRef_tab.irn||
-|► RelRelatedObjectsRef_tab.AcsAPI_tab||
-|► RelRelatedObjectsRef_tab.AdmPublishWebNoPassword|(Related objects fields, included their web status so Conal can determine if it should be linked to) Is that redundant since the related object's own object record will include it anyway?|
+|► RelRelatedObjectsRef_tab .irn||
+|► RelRelatedObjectsRef_tab .AcsAPI_tab||
+|► RelRelatedObjectsRef_tab .AdmPublishWebNoPassword|(Related objects fields, included their web status so Conal can determine if it should be linked to) Is that redundant since the related object's own object record will include it anyway?|
 |► ProdPerson|(container element)|
 |► ProPersonRef_tab.NamFullName||
 |► ProPersonRef_tab.SummaryData||
