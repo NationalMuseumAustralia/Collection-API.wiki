@@ -16,3 +16,20 @@
 |LatCentroidLatitudeDec_tab||
 |LatCentroidLongitudeDec_tab||
 
+## Parties
+
+|field|description|
+|-----|-----------|
+|IRN||
+|SummaryData|Is this useful? If not remove|
+|NamPartyType||
+|(when record type is person)||
+|NamFirst||
+|NamMiddle||
+|NamLast||
+|NamFullName||
+|NamOtherNames_tab|(multivalued)|
+|NamOtherName||
+|(when type is organisation)|
+|NamOrganisation||
+
