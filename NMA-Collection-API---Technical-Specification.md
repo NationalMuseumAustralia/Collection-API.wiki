@@ -107,7 +107,7 @@ Architecture
 * Endpoints: `/object`, `/narrative`, https, IRNs used for IRI identifiers
 * API versioning: strategy defined
 * Authentication
-  * No authentication for basic usage: for users trying the API out - no key, usage is throttled by IP
+  * No authentication for basic usage: for users trying the API out - no key, usage is throttled by IP, data is limited as it excludes records with 'Public Restricted" as the API status. (TBC if possible)
   * Access key authentication: automated API key signup via web form, usage throttled by key and IP (TBD)
 * Metrics: basic usage tracked
 
