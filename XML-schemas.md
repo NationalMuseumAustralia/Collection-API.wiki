@@ -1,19 +1,19 @@
 ## SITES
-|field|description|useful|
-|-----|-----------|------|
-|IRN | Emu record number|yes|
-|LocOcean_tab||yes|
-|LocContinent_tab||yes|
-|LocCountry_tab||yes|
-|LocProvinceStateTerritory_tab||yes|
-|LocDistrictCountyShire_tab||yes|
-|LocTownship_tab||yes|
-|LocNearestNamedPlace_tab||yes|
-|LocSpecialGeographicUnit_tab||yes|
-|LatCentroidLatitude0||yes?|
-|LatCentroidLongitude0||yes?|
-|LatCentroidLatitudeDec_tab||yes?|
-|LatCentroidLongitudeDec_tab||yes?|
+|field|description|
+|-----|-----------|
+|IRN | Emu record number|
+|LocOcean_tab|
+|LocContinent_tab|
+|LocCountry_tab|
+|LocProvinceStateTerritory_tab|
+|LocDistrictCountyShire_tab|
+|LocTownship_tab|
+|LocNearestNamedPlace_tab|
+|LocSpecialGeographicUnit_tab|
+|LatCentroidLatitude0|
+|LatCentroidLongitude0|
+|LatCentroidLatitudeDec_tab|
+|LatCentroidLongitudeDec_tab|
 
 ## Parties
 
