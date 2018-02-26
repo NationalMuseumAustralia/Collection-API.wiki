@@ -75,7 +75,8 @@ Data sources
 
 Data scope
 * NMA records released for Public API:
- * Object & Narrative records are included, where API field contains "public"
+ * Object records are included, where the API status field contains "Public" or "Public Restricted"
+ * Narrative records are included, where the narrative purpose field contains "Collection Explorer publish"
  * Restricted objects are excluded, e.g. indigenous content
  * Multimedia/parties/sites records are included, where they are linked to a public released object or narrative record
  * Multimedia files are included, where the linked object record contains a valid licence (PD/CC-BY/CC-BY-NC)
@@ -151,7 +152,8 @@ Output
 
 Data scope
 * NMA records released for Internal API:
- * Object & Narrative records are included, where API field contains "internal"
+ * Object records are included, where API field contains "Public", "Public Restricted" or "Internal"
+ * All narrative records are included.
  * Restricted objects are included, e.g. indigenous content
  * Multimedia/parties/sites records are included, where they are linked to a public/internal released object or narrative record
  * Multimedia files are included, where the linked object record contains a valid licence (PD/CC-BY/CC-BY-NC)
@@ -219,6 +221,8 @@ API resource endpoints
 * `/place` – returns a list of places based upon search parameters
 * `/place/{ID}` – returns a specific place
 * `/option` – returns a list of options for a data field
+
+QUESTION - We talked about including an /image endpoint. The main purpose being to make it easy for developers wanting to get a list of images that were PD or CC-BY. For example, to include in a photo library stock. I am not sure if this endpoint is necessary as they may be able to do this easily enough without an /image endpoint.
 
 The endpoint methods and parameters are detailed in the appendices.
 
