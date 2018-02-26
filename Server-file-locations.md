@@ -14,6 +14,15 @@
 | Binary | `/etc/tomcat8` |
 | Logs   | `/var/log/tomcat8` |
 
+### Fuseki
+
+| Files  | Location |
+| ------ | -------- |
+| App    | `/etc/fuseki` |
+| Binary | `/var/lib/tomcat8/webapps/fuzeki` |
+| Config | `/etc/fuseki/configuration/public.ttl` -> `/usr/local/NMA-API-ETL/install/config/fuseki/public.ttl` |
+| Logs   | `/var/log/tomcat8` `/etc/fuseki/logs` |
+
 ### Solr
 
 | Files  | Location |
