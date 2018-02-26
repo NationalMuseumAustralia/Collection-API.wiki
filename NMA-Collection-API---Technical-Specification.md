@@ -77,7 +77,7 @@ Data scope
 * NMA records released for Public API:
  * Object records are included, where the API status field contains "Public" or "Public Restricted"
  * Narrative records are included, where the narrative purpose field contains "Collection Explorer publish"
- * Restricted objects are excluded, e.g. indigenous content
+ * Restricted objects are excluded, e.g. indigenous content. Determined by AcsCCStatus=Restricted
  * Multimedia/parties/sites records are included, where they are linked to a public released object or narrative record
  * Multimedia files are included, where the linked object record contains a valid licence (PD/CC-BY/CC-BY-NC)
 
