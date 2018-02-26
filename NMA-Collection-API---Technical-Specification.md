@@ -220,8 +220,8 @@ API resource endpoints
 * `/place` – returns a list of places based upon search parameters
 * `/place/{ID}` – returns a specific place
 * `/option` – returns a list of options for a data field
-
-QUESTION - We talked about including an /image endpoint. The main purpose being to make it easy for developers wanting to get a list of images that were PD or CC-BY. For example, to include in a photo library stock. I am not sure if this endpoint is necessary as they may be able to do this easily enough without an /image endpoint.
+* `/media` – returns a list of multimedia objects (TBD)
+* `/media/{ID}` – returns a specific multimedia object (TBD)
 
 The endpoint methods and parameters are detailed in the appendices.
 
