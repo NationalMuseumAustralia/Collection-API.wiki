@@ -59,7 +59,12 @@
 |PhyRegistrationUnitLength|
 |PhyRegistrationUnitWeight|
 |PhyMaterials_tab|Materials nested table|
-|AcsCCStatus | Creative Commons status|
+|AcsCCStatus | Creative Commons status, possible values being:
+* Public Domain
+* Creative Commons Commercial Use
+* Creative Commons Non-commercial Use
+* Restricted
+* Undetermined|
 |AcsCCRestrictionReason | Creative Commons restriction reason|
 |AcsAPI_tab| Api Flags|
 |WebLargeImageReleased|If we should show 640x640 on CE, might have to investigate why we have this field and it’s function|
