@@ -199,7 +199,7 @@ Object records and narratives are exported from EMu nightly. Images from Piction
 | -------------- | ---------- | ------------ |
 | Object records | All published to Collection Explorer | Plus objects on loan to the Museum |
 | Narratives     | All published to Collection Explorer | Plus narratives flagged for internal use only, e.g. in-house gallery |
-| Object images  | Any associated to an included object record with an image license of: Public Domain or Creative Commons | Plus images associated to objects on loan to the Museum |
+| Object images  | Any associated to an included object record with an image license of: Public Domain or Creative Commons | Plus images with an image license of: Restricted, Undetermined or <blank>. (i.e all images associated with an object record). Plus images associated to objects on loan to the Museum |
 | Image sizes    | 1600px (full), 640px (preview), and 200px (thumbnail) | Plus other sizes |
 
 ## Data fields
