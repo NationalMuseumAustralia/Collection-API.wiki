@@ -19,12 +19,12 @@
 
 |field|description|useful?|
 |-----|-----------|-------|
-|IRN|party id|yes|
+|IRN|Emu record number|yes|
 |NamPartyType|"Person" or "Organisation"|yes|
 |(when record type is person)||
-|NamFirst||yes|
-|NamMiddle|||yes|
-|NamLast|||yes|
+|NamFirst|First name|yes|
+|NamMiddle|Middle name|yes|
+|NamLast|Last name|yes|
 |NamFullName|||yes|
 |NamOtherNames_tab|(container element)|yes|
 |► NamOtherName||yes|
