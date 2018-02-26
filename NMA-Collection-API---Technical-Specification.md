@@ -131,7 +131,7 @@ Data scope
 * Trove licence scope
 
 Architecture
-* Endpoints: `/option`, `/party`, `/place`
+* Endpoints: `/option`, `/party`, `/place`, '/media' (TBD)
 * API versioning: operational
 
 Search
