@@ -2,7 +2,6 @@
 |field|description|useful|
 |-----|-----------|------|
 |IRN | Emu record number|yes|
-|SummaryData |Emu summary data. Is this useful? I think it isn’t and I might drop it, you’re better calculating your own without the commas if need be|no?|
 |LocOcean_tab||yes|
 |LocContinent_tab||yes|
 |LocCountry_tab||yes|
@@ -21,7 +20,6 @@
 |field|description|useful?|
 |-----|-----------|-------|
 |IRN|party id|yes|
-|SummaryData|Is this useful? If not remove|?|
 |NamPartyType|"Person" or "Organisation"|yes|
 |(when record type is person)||
 |NamFirst||yes|
