@@ -48,32 +48,32 @@
 |WebReleaseDate| Date the record was released to Collection Explorer|
 |InwardLoan|If object is a loan or not|
 |WebProject_tab||
-|PhyRegistrationLength|
-|PhyRegistrationHeight|
-|PhyRegistrationWidth|
-|PhyRegistrationDepth|
-|PhyRegistrationDiameter|
-|PhyRegistrationWeight|
-|PhyRegistrationUnitLength|
-|PhyRegistrationUnitWeight|
+|PhyRegistrationLength|Length
+|PhyRegistrationHeight|Height
+|PhyRegistrationWidth|Width
+|PhyRegistrationDepth|Depth
+|PhyRegistrationDiameter|Diameter
+|PhyRegistrationWeight|Weight
+|PhyRegistrationUnitLength|The units the dimensions are in (e.g mm)
+|PhyRegistrationUnitWeight|The units the weight is in (e.g. kgs)
 |PhyMaterials_tab|Materials nested table|
 |AcsCCStatus | Creative Commons status. Set values being: Public Domain, Creative Commons Commercial Use, Creative Commons Non-commercial Use, Restricted, Undetermined|
 |AcsCCRestrictionReason | Creative Commons restriction reason|
 |AcsAPI_tab| Api Flags|
 |WebLargeImageReleased|If we should show 640x640 on CE, might have to investigate why we have this field and it’s function|
 |RelRelatedObjects|(container element)|
-|► RelRelatedObjectsRef_tab .irn||
-|► RelRelatedObjectsRef_tab .AcsAPI_tab||
-|► RelRelatedObjectsRef_tab .AdmPublishWebNoPassword|(Related objects fields, included their web status so Conal can determine if it should be linked to) Is that redundant since the related object's own object record will include it anyway?|
+|► RelRelatedObjectsRef_tab.irn|Object IRN of the related object|
+|► RelRelatedObjectsRef_tab.AcsAPI_tab|API flags for the related object|
+|► RelRelatedObjectsRef_tab.AdmPublishWebNoPassword|(Related objects fields, included their web status so Conal can determine if it should be linked to) Is that redundant since the related object's own object record will include it anyway?|
 |► ProdPerson|(container element)|
-|► ProPersonRef_tab.irn||
-|► ProPersonType_tab||
-|► ProPersonNotes_tab||
-|► ProPersonKey_tab| Is Summary data useful if we have IRN reference to Parties module? Answer: not useful|
+|► ProPersonRef_tab.irn|IRN for the related Parties record|
+|► ProPersonType_tab|The of party, e.g maker, photographer, builder|
+|► ProPersonNotes_tab|Notes about the production party|
+|► ProPersonKey_tab|The production party key|
 |AssPerson|(container element)|
-|► AssPersonRef_tab.irn||
+|► AssPersonRef_tab.irn|IRN for the related Parties record|
 |► AssPersonType_tab||
-|► AssPersonNotes_tab||
+|► AssPersonNotes_tab|Notes about the assocciated party|
 |► AssPersonKey_tab|Is Summary data useful if we have IRN reference to Parties module? Answer: not useful|
 |ProdPlace|(container element)|
 |► ProPlaceRef_tab.irn||
