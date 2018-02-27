@@ -5,8 +5,8 @@
 |LocOcean_tab|Ocean
 |LocContinent_tab|Continent
 |LocCountry_tab|Country
-|LocProvinceStateTerritory_tab|State
-|LocDistrictCountyShire_tab|
+|LocProvinceStateTerritory_tab|State, territory or shire
+|LocDistrictCountyShire_tab|District, county or shire
 |LocTownship_tab|City/Town 
 |LocNearestNamedPlace_tab|
 |LocSpecialGeographicUnit_tab|Natural feature e.g river, rock, mountain
