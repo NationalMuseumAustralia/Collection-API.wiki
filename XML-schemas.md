@@ -7,7 +7,7 @@
 |LocCountry_tab|Country
 |LocProvinceStateTerritory_tab|State, territory or shire
 |LocDistrictCountyShire_tab|District, county or shire
-|LocTownship_tab|City/Town 
+|LocTownship_tab|City, town or suburb 
 |LocNearestNamedPlace_tab|Feature or locality
 |LocSpecialGeographicUnit_tab|Natural feature e.g river, rock, mountain
 |LatCentroidLatitude0|Latitude - DMS
