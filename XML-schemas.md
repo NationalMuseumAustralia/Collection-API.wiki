@@ -2,18 +2,18 @@
 |field|description|
 |-----|-----------|
 |IRN | Emu record number|
-|LocOcean_tab|
-|LocContinent_tab|
-|LocCountry_tab|
-|LocProvinceStateTerritory_tab|
+|LocOcean_tab|Ocean
+|LocContinent_tab|Continent
+|LocCountry_tab|Country
+|LocProvinceStateTerritory_tab|State
 |LocDistrictCountyShire_tab|
-|LocTownship_tab|
+|LocTownship_tab|City 
 |LocNearestNamedPlace_tab|
 |LocSpecialGeographicUnit_tab|
-|LatCentroidLatitude0|
-|LatCentroidLongitude0|
-|LatCentroidLatitudeDec_tab|
-|LatCentroidLongitudeDec_tab|
+|LatCentroidLatitude0|Latitude - DMS
+|LatCentroidLongitude0|Longitude - DMS
+|LatCentroidLatitudeDec_tab|Latitude - Decimal
+|LatCentroidLongitudeDec_tab|Longitude - Decimal
 
 ## Parties
 
