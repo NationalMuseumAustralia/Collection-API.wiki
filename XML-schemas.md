@@ -7,9 +7,9 @@
 |LocCountry_tab|Country
 |LocProvinceStateTerritory_tab|State
 |LocDistrictCountyShire_tab|
-|LocTownship_tab|City 
+|LocTownship_tab|City/Town 
 |LocNearestNamedPlace_tab|
-|LocSpecialGeographicUnit_tab|
+|LocSpecialGeographicUnit_tab|Natural feature e.g river, rock, mountain
 |LatCentroidLatitude0|Latitude - DMS
 |LatCentroidLongitude0|Longitude - DMS
 |LatCentroidLatitudeDec_tab|Latitude - Decimal
