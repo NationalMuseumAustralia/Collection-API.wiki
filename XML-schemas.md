@@ -21,14 +21,14 @@
 |-----|-----------|
 |IRN|Emu Parties record number|
 |NamPartyType|"Person" or "Organisation"|
-|(when record type is person)||
+|(when record type is "Person")||
 |NamFirst|First name|
 |NamMiddle|Middle name|
 |NamLast|Last name|
 |NamFullName|Full name with title and designations|
 |NamOtherNames_tab|(container element)|
 |► NamOtherName|Any other recorded names|
-|(when type is organisation)|
+|(when type is "Organisation")|
 |NamOrganisation|Organisation name|
 
 ## Objects
