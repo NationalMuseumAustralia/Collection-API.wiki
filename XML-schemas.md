@@ -73,8 +73,8 @@
 |AssPerson|(container element)|
 |► AssPersonRef_tab.irn|IRN for the related Parties record|
 |► AssPersonType_tab||
-|► AssPersonNotes_tab|Notes about the assocciated party|
-|► AssPersonKey_tab|Is Summary data useful if we have IRN reference to Parties module? Answer: not useful|
+|► AssPersonNotes_tab|Notes about the associated party|
+|► AssPersonKey_tab|The associated party key|
 |ProdPlace|(container element)|
 |► ProPlaceRef_tab.irn||
 |► ProPlaceType_tab||
@@ -93,11 +93,11 @@
 |► ProDateNotes_tab||
 |► ProDateKey_tab||
 |AssDate|(container element)|
-|► AssDate0||
-|► AssDateType_tab||
-|► AssEarliestDate0||
-|► AssLatestDate0||
-|► AssDateNotes_tab||
+|► AssDate0|Associated date|
+|► AssDateType_tab|The type of date e.g. how the date relates to the object|
+|► AssEarliestDate0|Earliest associated date|
+|► AssLatestDate0|Latest associated date|
+|► AssDateNotes_tab|Notes about the associated date|
 |► AssDateKey_tab||
 |WebLinks|(container element)|
 |► NotText0||
@@ -110,7 +110,7 @@
 |LocCurrentLocationRef .LocLevel4|4th level of the object location hierarchy|
 |LocCurrentLocationRef .LocLevel5|5th level of the object location hierarchy|
 |LocCurrentLocationRef .LocLevel6|6th level of the object location hierarchy|
-|LocCurrentLocationRef .LocLevel7]7th level of the object location hierarchy|
+|LocCurrentLocationRef .LocLevel7|7th level of the object location hierarchy|
 |CE|collection explorer|
 |AdmDateModified|Date the record was modified in Emu|yes|
 |AdmPublishWebNoPassword| If the record is published on Collection Explorer. Use to determine if you can link to it on Collection Explorer|
