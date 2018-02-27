@@ -64,7 +64,7 @@
 |RelRelatedObjects|(container element)|
 |► RelRelatedObjectsRef_tab.irn|Object IRN of the related object|
 |► RelRelatedObjectsRef_tab.AcsAPI_tab|API flags for the related object|
-|► RelRelatedObjectsRef_tab.AdmPublishWebNoPassword|(Related objects fields, included their web status so Conal can determine if it should be linked to) Is that redundant since the related object's own object record will include it anyway?|
+|► RelRelatedObjectsRef_tab. AdmPublishWebNoPassword|(Related objects fields, included their web status so Conal can determine if it should be linked to) Is that redundant since the related object's own object record will include it anyway?|
 |► ProdPerson|(container element)|
 |► ProPersonRef_tab.irn|IRN for the related Parties record|
 |► ProPersonType_tab|The of party, e.g maker, photographer, builder|
@@ -113,6 +113,6 @@
 |LocCurrentLocationRef .LocLevel7]7th level of the object location hierarchy|
 |CE|collection explorer|
 |AdmDateModified|Date the record was modified in Emu|yes|
-|AdmPublishWebNoPassword| If the record is published on Collection Explorer. Use to determine if you should show a URL to the object on CE|
+|AdmPublishWebNoPassword| If the record is published on Collection Explorer. Use to determine if you can link to it on Collection Explorer|
 |WebMedia|if images are attached it lists the details , can either be a 200x200px and a 640x640 or just a 200x200px. We could look at outputting higher res if it exists and people are in agreeance|
 
