@@ -100,9 +100,8 @@
 |► AssDateNotes_tab|Notes about the associated date|
 |► AssDateKey_tab||
 |WebLinks|(container element)|
-|► NotText0||
+|► NotText0|URL to any related links or references|
 |► NotType_tab| List of notes of type ‘Web Link’ put into the objects ‘Notes’ tab|
-|HasEmuImage|If the object has at least one image release to the web|
 |Location|(container element)|
 |LocCurrentLocationRef .LocLevel1|1st level of the object location hierarchy|
 |LocCurrentLocationRef .LocLevel2|2nd level of the object location hierarchy|
@@ -111,8 +110,9 @@
 |LocCurrentLocationRef .LocLevel5|5th level of the object location hierarchy|
 |LocCurrentLocationRef .LocLevel6|6th level of the object location hierarchy|
 |LocCurrentLocationRef .LocLevel7|7th level of the object location hierarchy|
-|CE|collection explorer|
-|AdmDateModified|Date the record was modified in Emu|yes|
-|AdmPublishWebNoPassword| If the record is published on Collection Explorer. Use to determine if you can link to it on Collection Explorer|
+|WebFeatureItem|Yes/No field - denotes if it's an item of interest. Could be used to display object on a homepage|
+|AdmDateModified|Date the record was last modified in Emu|
+|AdmPublishWebNoPassword| Yes/No field - used to identify if the object is published on Collection Explorer|
+|HasEmuImage|If the object has at least one image release to the web|
 |WebMedia|if images are attached it lists the details , can either be a 200x200px and a 640x640 or just a 200x200px. We could look at outputting higher res if it exists and people are in agreeance|
 
