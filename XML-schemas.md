@@ -1,7 +1,7 @@
 ## SITES
 |field|description|
 |-----|-----------|
-|IRN | Emu record number|
+|IRN | Emu Sites record number|
 |LocOcean_tab|Ocean
 |LocContinent_tab|Continent
 |LocCountry_tab|Country
@@ -19,7 +19,7 @@
 
 |field|description|useful?|
 |-----|-----------|-------|
-|IRN|Emu record number|yes|
+|IRN|Emu Parties record number|yes|
 |NamPartyType|"Person" or "Organisation"|yes|
 |(when record type is person)||
 |NamFirst|First name|yes|
@@ -34,9 +34,9 @@
 ## Objects
 |field|description|
 |-----|-----------|
-|irn||
-|TitObjectTitle|
-|TitObjectNumber|
+|irn|Emu Catalogue record number|
+|TitObjectTitle|Title of the object
+|TitObjectNumber|Object accession number
 |TitObjectName|
 |TitObjectType|
 |PhyDescription| Object physical description|
@@ -44,10 +44,10 @@
 |PhyContentDescription| More contextual data on object|
 |CreProvenance| Labelled Educational Significance in the Emu frontend, more contextual data|
 |StaNmaSOSPublic|Two paragraph Statement of Significance|
-|AssParentObjectRef| IRN of parent record if exists|
+|AssParentObjectRef| IRN of parent record (if a part)|
 |WebReleaseDate| Date the record was released to Collection Explorer|
 |InwardLoan|If object is a loan or not|
-|WebProject_tab| Table of data from Wed Admin tab for projects the record is associated with|
+|WebProject_tab||
 |PhyRegistrationLength|
 |PhyRegistrationHeight|
 |PhyRegistrationWidth|
@@ -66,28 +66,22 @@
 |► RelRelatedObjectsRef_tab .AcsAPI_tab||
 |► RelRelatedObjectsRef_tab .AdmPublishWebNoPassword|(Related objects fields, included their web status so Conal can determine if it should be linked to) Is that redundant since the related object's own object record will include it anyway?|
 |► ProdPerson|(container element)|
-|► ProPersonRef_tab.NamFullName||
-|► ProPersonRef_tab.SummaryData||
 |► ProPersonRef_tab.irn||
 |► ProPersonType_tab||
 |► ProPersonNotes_tab||
 |► ProPersonKey_tab| Is Summary data useful if we have IRN reference to Parties module? Answer: not useful|
 |AssPerson|(container element)|
-|► AssPersonRef_tab.NamFullName||
-|► AssPersonRef_tab.SummaryData||
 |► AssPersonRef_tab.irn||
 |► AssPersonType_tab||
 |► AssPersonNotes_tab||
 |► AssPersonKey_tab|Is Summary data useful if we have IRN reference to Parties module? Answer: not useful|
 |ProdPlace|(container element)|
 |► ProPlaceRef_tab.irn||
-|► ProPlaceRef_tab.SummaryData||
 |► ProPlaceType_tab||
 |► ProPlaceNotes_tab||
 |► ProPlaceKey_tab||
 |AssPlace|(container element)|
 |► AssPlaceRef_tab.irn||
-|► AssPlaceRef_tab.SummaryData||
 |► AssPlaceType_tab||
 |► AssPlaceNotes_tab||
 |► AssPlaceKey_tab]||
@@ -108,15 +102,15 @@
 |WebLinks|(container element)|
 |► NotText0||
 |► NotType_tab| List of notes of type ‘Web Link’ put into the objects ‘Notes’ tab|
-|HasEmuImage|If the record has at least one web released image|
+|HasEmuImage|If the object has at least one image release to the web|
 |Location|(container element)|
-|LocCurrentLocationRef .LocLevel1||
-|LocCurrentLocationRef .LocLevel2||
-|LocCurrentLocationRef .LocLevel3||
-|LocCurrentLocationRef .LocLevel4||
-|LocCurrentLocationRef .LocLevel5||
-|LocCurrentLocationRef .LocLevel6||
-|LocCurrentLocationRef .LocLevel7]| Location to seven levels|
+|LocCurrentLocationRef .LocLevel1|1st level of the object location hierarchy|
+|LocCurrentLocationRef .LocLevel2|2nd level of the object location hierarchy|
+|LocCurrentLocationRef .LocLevel3|3rd level of the object location hierarchy|
+|LocCurrentLocationRef .LocLevel4|4th level of the object location hierarchy|
+|LocCurrentLocationRef .LocLevel5|5th level of the object location hierarchy|
+|LocCurrentLocationRef .LocLevel6|6th level of the object location hierarchy|
+|LocCurrentLocationRef .LocLevel7]7th level of the object location hierarchy|
 |CE|collection explorer|
 |AdmDateModified|Date the record was modified in Emu|yes|
 |AdmPublishWebNoPassword| If the record is published on Collection Explorer. Use to determine if you should show a URL to the object on CE|
