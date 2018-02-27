@@ -17,19 +17,19 @@
 
 ## Parties
 
-|field|description|useful?|
-|-----|-----------|-------|
-|IRN|Emu Parties record number|yes|
-|NamPartyType|"Person" or "Organisation"|yes|
+|field|description|
+|-----|-----------|
+|IRN|Emu Parties record number|
+|NamPartyType|"Person" or "Organisation"|
 |(when record type is person)||
-|NamFirst|First name|yes|
-|NamMiddle|Middle name|yes|
-|NamLast|Last name|yes|
-|NamFullName|||yes|
-|NamOtherNames_tab|(container element)|yes|
-|► NamOtherName||yes|
+|NamFirst|First name|
+|NamMiddle|Middle name|
+|NamLast|Last name|
+|NamFullName|Full name with title and designations|
+|NamOtherNames_tab|(container element)|
+|► NamOtherName|Any other recorded names|
 |(when type is organisation)|
-|NamOrganisation||yes|
+|NamOrganisation|Organisation name|
 
 ## Objects
 |field|description|
