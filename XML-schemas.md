@@ -38,7 +38,8 @@
 |TitObjectTitle|Title of the object
 |TitObjectNumber|Object accession number
 |TitObjectName|
-|TitObjectType|
+|TitObjectType|Type of object e.g. hats, paintings
+|TitSecondaryObjectType|If the object has multiple purposes it could have a secondary categorisation
 |PhyDescription| Object physical description|
 |TitCollectionTitle| Collection Title|
 |PhyContentDescription| More contextual data on object|
@@ -60,9 +61,12 @@
 |AcsCCStatus | Creative Commons status. Set values being: Public Domain, Creative Commons Commercial Use, Creative Commons Non-commercial Use, Restricted, Undetermined|
 |AcsCCRestrictionReason | Creative Commons restriction reason|
 |AcsAPI_tab| Api Flags|
+|RigCreditLine2| Acknowledgements for the object could be a donor, cultural gifts etc. 
 |WebLargeImageReleased|If we should show 640x640 on CE, might have to investigate why we have this field and it’s function|
 |RelRelatedObjects|(container element)|
 |► RelRelatedObjectsRef_tab.irn|Object IRN of the related object|
+|► RelRelationship_tab|The relationship of the related object to the current object |
+|► RelReference_Tab| Usage TBA|
 |► RelRelatedObjectsRef_tab.AcsAPI_tab|API flags for the related object|
 |► RelRelatedObjectsRef_tab. AdmPublishWebNoPassword|(Related objects fields, included their web status so Conal can determine if it should be linked to) Is that redundant since the related object's own object record will include it anyway?|
 |► ProdPerson|(container element)|
