@@ -37,9 +37,9 @@
 |irn|Emu Catalogue record number|
 |TitObjectTitle|Title of the object
 |TitObjectNumber|Object accession number
-|TitObjectName|
-|TitObjectType|Type of object e.g. hats, paintings
-|TitSecondaryObjectType|If the object has multiple purposes it could have a secondary categorisation
+|TitObjectName|Type of object e.g. hats, paintings, cars
+|TitSecondaryObjectType|If the object has multiple purposes it could have a secondary type categorisation
+|TitObjectType|
 |PhyDescription| Object physical description|
 |TitCollectionTitle| Collection Title|
 |PhyContentDescription| More contextual data on object|
@@ -69,7 +69,7 @@
 |► RelReference_Tab| Usage TBA|
 |► RelRelatedObjectsRef_tab.AcsAPI_tab|API flags for the related object|
 |► RelRelatedObjectsRef_tab. AdmPublishWebNoPassword|(Related objects fields, included their web status so Conal can determine if it should be linked to) Is that redundant since the related object's own object record will include it anyway?|
-|► ProdPerson|(container element)|
+|ProdPerson|(container element)|
 |► ProPersonRef_tab.irn|IRN for the related Parties record|
 |► ProPersonType_tab|The of party, e.g maker, photographer, builder|
 |► ProPersonNotes_tab|Notes about the production party|
