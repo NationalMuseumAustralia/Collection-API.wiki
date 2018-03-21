@@ -18,6 +18,7 @@
 
 | Files  | Location |
 | ------ | -------- |
+| UI     | http://nma.conaltuohy.com/fuseki/ |
 | App    | `/etc/fuseki` |
 | Binary | `/var/lib/tomcat8/webapps/fuzeki` |
 | Config | `/etc/fuseki/configuration/public.ttl` -> `/usr/local/NMA-API-ETL/install/config/fuseki/public.ttl` |
@@ -27,6 +28,7 @@
 
 | Files  | Location |
 | ------ | -------- |
+| UI     | http://nma.conaltuohy.com/solr/ |
 | Binary | `/opt/solr` |
 | Data   | `/var/solr` |
 | Logs   | `/var/solr/logs` |
@@ -49,5 +51,6 @@
 
 | Files  | Location |
 | ------ | -------- |
+| UI     | http://nma.conaltuohy.com/xproc-z/ |
 | App    | `/etc/xproc-z/NMA-API` (git clone) |
 | Binary | `/etc/xproc-z` |
