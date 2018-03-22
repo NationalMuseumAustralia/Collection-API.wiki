@@ -39,6 +39,13 @@
 | ------ | -------- |
 | Binary | `/usr/local/xmlcalabash` |
 
+### XSpec
+
+| Files  | Location |
+| ------ | -------- |
+| Binary | `/usr/local/xspec` |
+| Output | `/usr/local/NMA/tests` |
+
 ### ETL
 
 | Files  | Location |
