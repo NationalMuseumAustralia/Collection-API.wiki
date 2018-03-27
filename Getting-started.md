@@ -1,0 +1,139 @@
+# NMA Collections API
+
+The NMA Collections API gives your system access to over 80,000 items in the
+National Museum of Australia's
+[Collection Explorer](http://collectionsearch.nma.gov.au/).
+
+The Museum's collection relates to Aboriginal and Torres Strait Islander history and culture, Australia’s history and society since 1788, and the interaction of people with the environment.
+
+### Beta release
+
+This API is currently in active development for a public release in 2018.  We'd love you to try it out, but please note that it may change without notice during the current Beta release.
+
+### Warning
+The API contains names and images of deceased Aboriginal and Torres Strait Islander people. Some older records contain images and terms that are now considered inappropriate and do not reflect the views of the National Museum.
+
+### Copyright
+The Museum does not own copyright for all digital images or media in the API. Each record contains details of the media rights or media access licence available:
+
+| Code | Rights or licence | Media usage |
+| - | - | - |
+| [CC PD 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Creative Commons Public Domain | Media may be used commercially, no attribution is necessary |
+| [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Creative Commons commercial use | Media may be used commercially, *with* attribution |
+| [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) | Creative Commons non-commercial use | Media may *only* be used non-commercially, *with* attribution
+| [All Rights Reserved](http://rightsstatements.org/vocab/InC/1.0/) | All Rights Reserved | Media may *not* be used without permission of the copyright holder
+
+# Basic API usage
+
+## Access
+
+You can use the API directly in your application or web browser without authentication:
+
+http://nma.conaltuohy.com/xproc-z/object?title=bark
+
+(If your browser asks you to save a file, you may need to install an extension
+so you can view the API response directly in your browser, for example JSONView for
+[Chrome](https://chrome.google.com/webstore/detail/jsonview/chklaanhfefbnpoihckbnefhakgolnmc?hl=en) |
+[Firefox](https://addons.mozilla.org/en-US/firefox/addon/jsonview/) |
+[Safari](https://extensions.apple.com/details/?id=com.acrogenesis.jsonview-56Q494QF3L).)
+
+## API endpoints
+
+* [`/object`](http://nma.conaltuohy.com/xproc-z/object) - the museum catalogue
+* [`/party`](http://nma.conaltuohy.com/xproc-z/party) - people and organisations associated with collection items
+* [`/place`](http://nma.conaltuohy.com/xproc-z/place) - locations associated with collection items
+
+## Responses
+
+### Data formats
+
+Each API endpoint provides two data formats:
+
+##### Simple JSON
+* Default data format
+* A simple data structure using fields from common vocabularies: [Dublin Core](http://dublincore.org/documents/dcmi-terms/),
+  [FOAF](http://xmlns.com/foaf/spec/), [OAI-ORE](http://www.openarchives.org/ore/vocabulary),
+  and [schema.org](http://schema.org/)
+* Use HTTP request header: `Accept: application/json`
+* Or use query parameter: `?format=simple`
+
+##### Linked Art JSON-LD
+* A special version of JSON for [Linked Data](https://en.wikipedia.org/wiki/Linked_data)
+* A rich data structure following the [Linked Art](https://linked.art/) profile of the museum-based
+  [CIDOC-CRM](http://www.cidoc-crm.org/Version/version-6.2)
+* Use HTTP request header: `Accept: application/ld+json`
+* Or use query parameter: `?format=la`
+
+### Data object samples
+
+#### Object
+
+```json
+GET http://nma.conaltuohy.com/xproc-z/object/12345
+
+{
+    "id": 12345,
+    "type": "object",
+}
+```
+
+#### Party
+
+```json
+GET http://nma.conaltuohy.com/xproc-z/party/12345
+
+{
+    "id": 12345,
+    "type": "party",
+}
+```
+
+#### Place
+
+```json
+GET http://nma.conaltuohy.com/xproc-z/place/12345
+
+{
+    "id": 12345,
+    "type": "place",
+}
+```
+
+### Common fields
+
+##### Simple JSON
+
+Field | Type   | Description | Example |
+---   | ---    | ---         | ---     |
+id    | int    | Persistent internal ID | `12345` |
+type  | string | The object type | `object` |
+title | string | The object label  | `Tree bark` |
+
+Search results contain the following fields.
+
+Field   | Type   | Description | Example
+---   | ---    | --- | ---
+results | array of object | The set of objects found | `{results: [ {...}, {...} ] }`
+
+# Searching
+
+Specify your query terms in the `q` query string parameter.
+
+```json
+GET http://nma.conaltuohy.com/xproc-z/object?title=bark
+
+{
+  "results": [
+    {
+      "id": "1234",
+      "type": "object",
+    }
+  ]
+}
+```
+
+### Basic query syntax
+
+| Query type | Example
+| --- | ---
+| Keyword | `q=bark`
