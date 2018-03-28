@@ -18,7 +18,7 @@ The Museum does not own copyright for all digital images or media in the API. Ea
 
 | Code | Rights or licence | Media usage |
 | - | - | - |
-| [CC PD 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Creative Commons Public Domain | Media may be used commercially, no attribution is necessary |
+| [CC PD 1.0](https://creativecommons.org/publicdomain/mark/1.0/) | Creative Commons Public Domain | Media may be used commercially, no attribution is necessary |
 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Creative Commons commercial use | Media may be used commercially, *with* attribution |
 | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) | Creative Commons non-commercial use | Media may *only* be used non-commercially, *with* attribution
 | [All Rights Reserved](http://rightsstatements.org/vocab/InC/1.0/) | All Rights Reserved | Media may *not* be used without permission of the copyright holder
@@ -39,9 +39,10 @@ so you can view the API response directly in your browser, for example JSONView 
 
 ## API endpoints
 
-* [`/object`](http://nma.conaltuohy.com/xproc-z/object) - the museum catalogue
-* [`/party`](http://nma.conaltuohy.com/xproc-z/party) - people and organisations associated with collection items
-* [`/place`](http://nma.conaltuohy.com/xproc-z/place) - locations associated with collection items
+* [`/object`](http://nma.conaltuohy.com/xproc-z/object?title=*) - the museum catalogue
+* [`/party`](http://nma.conaltuohy.com/xproc-z/party?name=*) - people and organisations associated with collection items
+* [`/place`](http://nma.conaltuohy.com/xproc-z/place?title=*) - locations associated with collection items
+* [`/media`](http://nma.conaltuohy.com/xproc-z/media?id=*) - images and other media associated with collection items
 
 ## Responses
 
@@ -55,14 +56,14 @@ Each API endpoint provides two data formats:
   [FOAF](http://xmlns.com/foaf/spec/), [OAI-ORE](http://www.openarchives.org/ore/vocabulary),
   and [schema.org](http://schema.org/)
 * Use HTTP request header: `Accept: application/json`
-* Or use query parameter: `?format=simple`
+* For debugging use query parameter: `?format=simple`
 
 ##### Linked Art JSON-LD
 * A special version of JSON for [Linked Data](https://en.wikipedia.org/wiki/Linked_data)
 * A rich data structure following the [Linked Art](https://linked.art/) profile of the museum-based
   [CIDOC-CRM](http://www.cidoc-crm.org/Version/version-6.2)
 * Use HTTP request header: `Accept: application/ld+json`
-* Or use query parameter: `?format=la`
+* For debugging use query parameter: `?format=json-ld`
 
 ### Data object samples
 
@@ -106,34 +107,41 @@ GET http://nma.conaltuohy.com/xproc-z/place/12345
 Field | Type   | Description | Example |
 ---   | ---    | ---         | ---     |
 id    | int    | Persistent internal ID | `12345` |
-type  | string | The object type | `object` |
-title | string | The object label  | `Tree bark` |
-
-Search results contain the following fields.
-
-Field   | Type   | Description | Example
----   | ---    | --- | ---
-results | array of object | The set of objects found | `{results: [ {...}, {...} ] }`
+type  | string | The object type | `object`, `party` |
+title | string | The object label  | `Bark canoe` |
 
 # Searching
 
-Specify your query terms in the `q` query string parameter.
+Specify your query terms in the `text` query string parameter.
 
 ```json
-GET http://nma.conaltuohy.com/xproc-z/object?title=bark
+GET http://nma.conaltuohy.com/xproc-z/object?text=bark
 
-{
-  "results": [
+[
     {
       "id": "1234",
       "type": "object",
     }
-  ]
-}
+]
 ```
 
 ### Basic query syntax
 
 | Query type | Example
 | --- | ---
-| Keyword | `q=bark`
+| Keyword | `?text=bark`
+| Phrase | `?text="bark painting"`
+| All words | `?text=bark painting`
+| Wildcards | `?text=paint*`
+| Field search | `?title=bark`
+|  | `?collection="Ruth Oldfield"`
+
+### Pagination
+
+You can retrieve large result sets in chunks by making multiple requests to retrieve
+each 'page'. Use the `offset` and `limit` query string parameters.
+
+* [`/object?title=bark&offset=0&limit=10`](http://nma.conaltuohy.com/xproc-z/object?title=bark&offset=0&limit=10) - page 1
+* [`/object?title=bark&offset=10&limit=10`](http://nma.conaltuohy.com/xproc-z/object?title=bark&offset=10&limit=10) - page 2
+
+Note that `offset` starts from `0`.
