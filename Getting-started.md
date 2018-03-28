@@ -82,33 +82,158 @@ Each API endpoint provides two data formats:
 #### Object
 
 ```json
-GET http://nma.conaltuohy.com/xproc-z/object/12345
+GET http://nma.conaltuohy.com/xproc-z/object/14693?format=simple
 
 {
-    "id": 12345,
-    "type": "object",
+  "id": "14693",
+  "type": "object",
+  "additionalType": "Glass plate negatives",
+  "title": "Glass plate negative - Bush scene, Bathurst Island, Northern Territory. The stringy-bark has had its bark removed for the purpose of constructing a canoe, photographed by Herbert Basedow, 1911",
+  "collection": "Dr Herbert Basedow collection",
+  "identifier": "1985.0060.3696",
+  "medium": [
+    "Glass",
+    "Photographic emulsion"
+  ],
+  "extent": {
+    "type": "Measurement",
+    "length": "120",
+    "width": "164",
+    "unitText": "mm"
+  },
+  "description": "Reproduced by Basedow in 'Notes on the Natives of Bathurst Island, North Australia', \"Journal of the Royal Anthropological Institute\",  vol. XLIII, 1913, plate XII/1. Caption reads: 'Forest scene on Bathurst Island. From the stringy-barked eucalyptus on the left side of the picture, the bark has been removed for the purpose of making a canoe. Another tree, which has been similarly treated, is seen in the background, near the centre of the picture. In the foreground note a tall specimen of the zamia-palm (Cycas media).'",
+  "physicalDescription": "Black and white glass plate negative. Caption: Bush scene. The stringy-bark (Eucalyptus tetradonta) has had its bark removed for the purpose of constructing a canoe, as has the tree in the centre background. Note the zamia (Cycas media) in the foreground.",
+  "creator": [
+    {
+      "id": "81115",
+      "type": "Person",
+      "title": "Dr Herbert Basedow",
+      "interactionType": "Production",
+      "roleName": "Photographer"
+    }
+  ],
+  "spatial": [
+    {
+      "id": "80110",
+      "type": "Place",
+      "title": "Australia",
+      "interactionType": "Production",
+      "roleName": "Place designed"
+    }
+  ],
+  "temporal": [
+    {
+      "type": "Event",
+      "title": "1911",
+      "interactionType": "Production",
+      "roleName": "Date photographed"
+    }
+  ],
+  "contributor": [
+    {
+      "id": "80110",
+      "title": "Australia",
+      "roleName": "Place depicted"
+    }
+  ],
+  "hasVersion": [
+    {
+      "id": "MA22994856",
+      "type": "StillImage",
+      "identifier": "http://nma.conaltuohy.com/xproc-z/media/MA22994856#",
+      "hasVersion": [
+        {
+          "type": "StillImage",
+          "identifier": "http://collectionsearch.nma.gov.au/nmacs-image-download/piction/dams_data/prodderiv5/Working%20Masters/nma.img-ci20082027-096-wm-vs2_o5.jpg"
+        },
+        {
+          "type": "StillImage",
+          "identifier": "http://collectionsearch.nma.gov.au/nmacs-image-download/piction/dams_data/prodderiv4/Working%20Masters/nma.img-ci20082027-096-wm-vs2_o4.jpg"
+        },
+        {
+          "type": "StillImage",
+          "version": "large image",
+          "identifier": "http://collectionsearch.nma.gov.au/nmacs-image-download/piction/dams_data/prodderiv3/Working%20Masters/nma.img-ci20082027-096-wm-vs2_o3.jpg"
+        },
+        {
+          "type": "StillImage",
+          "identifier": "http://collectionsearch.nma.gov.au/nmacs-image-download/piction/dams_data/prodderiv2/Working%20Masters/nma.img-ci20082027-096-wm-vs2_o2.jpg"
+        },
+        {
+          "type": "StillImage",
+          "version": "preview image",
+          "identifier": "http://collectionsearch.nma.gov.au/nmacs-image-download/piction/dams_data/prodderivW/PH2027/Collection/Working%20Masters/nma_22994856.jpg"
+        },
+        {
+          "type": "StillImage",
+          "version": "thumbnail image",
+          "identifier": "http://collectionsearch.nma.gov.au/nmacs-image-download/piction/dams_data/prodderivT/PH2027/Collection/Working%20Masters/nma_22994856.jpg"
+        }
+      ]
+    },
+    {
+      "id": "MA22993676",
+      "type": "StillImage",
+      "identifier": "http://nma.conaltuohy.com/xproc-z/media/MA22993676#",
+      "hasVersion": [
+        {
+          "type": "StillImage",
+          "identifier": "http://collectionsearch.nma.gov.au/nmacs-image-download/piction/dams_data/prodderiv5/Working%20Masters/nma.img-ci20082027-096-wm-vs1_o5.jpg"
+        },
+        {
+          "type": "StillImage",
+          "identifier": "http://collectionsearch.nma.gov.au/nmacs-image-download/piction/dams_data/prodderiv4/Working%20Masters/nma.img-ci20082027-096-wm-vs1_o4.jpg"
+        },
+        {
+          "type": "StillImage",
+          "version": "large image",
+          "identifier": "http://collectionsearch.nma.gov.au/nmacs-image-download/piction/dams_data/prodderiv3/Working%20Masters/nma.img-ci20082027-096-wm-vs1_o3.jpg"
+        },
+        {
+          "type": "StillImage",
+          "identifier": "http://collectionsearch.nma.gov.au/nmacs-image-download/piction/dams_data/prodderiv2/Working%20Masters/nma.img-ci20082027-096-wm-vs1_o2.jpg"
+        },
+        {
+          "type": "StillImage",
+          "version": "preview image",
+          "identifier": "http://collectionsearch.nma.gov.au/nmacs-image-download/piction/dams_data/prodderivW/PH2027/Collection/Working%20Masters/nma_22993676.jpg"
+        },
+        {
+          "type": "StillImage",
+          "version": "thumbnail image",
+          "identifier": "http://collectionsearch.nma.gov.au/nmacs-image-download/piction/dams_data/prodderivT/PH2027/Collection/Working%20Masters/nma_22993676.jpg"
+        }
+      ]
+    }
+  ]
 }
 ```
 
 #### Party
 
 ```json
-GET http://nma.conaltuohy.com/xproc-z/party/12345
+GET http://nma.conaltuohy.com/xproc-z/party/12473?format=simple
 
 {
-    "id": 12345,
-    "type": "party",
+  "id": "12473",
+  "type": "party",
+  "name": "Mildred M. Turner",
+  "givenName": "Mildred",
+  "familyName": "Turner",
+  "gender": "female"
 }
 ```
 
 #### Place
 
 ```json
-GET http://nma.conaltuohy.com/xproc-z/place/12345
+GET http://nma.conaltuohy.com/xproc-z/place/1489?format=simple
 
 {
-    "id": 12345,
-    "type": "place",
+  "id": "1489",
+  "type": "place",
+  "title": "Yirrkala, East Arnhem Land, Northern Territory, Australia",
+  "location": "-12.2528,136.892"
 }
 ```
 
@@ -127,13 +252,27 @@ title | string | The object label  | `Bark canoe` |
 Specify your query terms in the `text` query string parameter.
 
 ```json
-GET http://nma.conaltuohy.com/xproc-z/object?text=bark
+GET http://nma.conaltuohy.com/xproc-z/object?text=bark&format=simple
 
 [
-    {
-      "id": "1234",
-      "type": "object",
-    }
+  {
+    "id": "21218",
+    "type": "object",
+    "additionalType": "Bark paintings",
+    "title": "Bark painting",
+    "collection": "Dr Howard Morphy collection no. 3",
+    "identifier": "1985.0269.0015",
+    ...
+  },
+  {
+    "id": "18390",
+    "type": "object",
+    "additionalType": "Bark paintings",
+    "title": "Bark painting",
+    "collection": "Dr Helen M Wurm collection no. 2",
+    "identifier": "1985.0112.0005",
+    ...
+  }
 ]
 ```
 
