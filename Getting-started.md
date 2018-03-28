@@ -6,6 +6,8 @@ National Museum of Australia's
 
 The Museum's collection relates to Aboriginal and Torres Strait Islander history and culture, Australia’s history and society since 1788, and the interaction of people with the environment.
 
+[Try out the NMA API](http://nma.conaltuohy.com/apiexplorer.html)
+
 ### Beta release
 
 This API is in active development for a public release in 2018.  We'd love you to try it out, but please note that it may change without notice during the current Beta release.
@@ -25,6 +27,12 @@ The Museum does not own copyright for all digital images or media in the API. Ea
 
 # Basic API usage
 
+## API explorer
+
+The best way to learn about the API is to play on the API Explorer - see the kinds of options you can use and let it build an API url for you:
+
+http://nma.conaltuohy.com/apiexplorer.html
+
 ## Access
 
 You can use the API directly in your application or web browser without authentication:
@@ -37,11 +45,9 @@ so you can view the API response directly in your browser, for example JSONView 
 [Firefox](https://addons.mozilla.org/en-US/firefox/addon/jsonview/) |
 [Safari](https://extensions.apple.com/details/?id=com.acrogenesis.jsonview-56Q494QF3L).)
 
-## API explorer
+### Rate limiting
 
-The best way to learn about the API is to play on the API Explorer - see the kinds of options you can use and let it build an API url for you:
-
-http://nma.conaltuohy.com/apiexplorer.html
+The API is usable without authentication in small to medium applications - up to 1 request per second. Contact us if you need an API key for higher performance.
 
 ## API endpoints
 
