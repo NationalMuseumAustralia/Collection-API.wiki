@@ -82,7 +82,7 @@ Each API endpoint provides two data formats:
 #### Object
 
 ```json
-GET http://nma.conaltuohy.com/xproc-z/object/14693?format=simple
+GET http://nma.conaltuohy.com/xproc-z/object/14693
 
 {
   "id": "14693",
@@ -132,6 +132,7 @@ GET http://nma.conaltuohy.com/xproc-z/object/14693?format=simple
   "contributor": [
     {
       "id": "80110",
+      "type": "Place",
       "title": "Australia",
       "roleName": "Place depicted"
     }
@@ -212,7 +213,7 @@ GET http://nma.conaltuohy.com/xproc-z/object/14693?format=simple
 #### Party
 
 ```json
-GET http://nma.conaltuohy.com/xproc-z/party/12473?format=simple
+GET http://nma.conaltuohy.com/xproc-z/party/12473
 
 {
   "id": "12473",
@@ -227,7 +228,7 @@ GET http://nma.conaltuohy.com/xproc-z/party/12473?format=simple
 #### Place
 
 ```json
-GET http://nma.conaltuohy.com/xproc-z/place/1489?format=simple
+GET http://nma.conaltuohy.com/xproc-z/place/1489
 
 {
   "id": "1489",
@@ -252,7 +253,7 @@ title | string | The object label  | `Bark canoe` |
 Specify your query terms in the `text` query string parameter.
 
 ```json
-GET http://nma.conaltuohy.com/xproc-z/object?text=bark&format=simple
+GET http://nma.conaltuohy.com/xproc-z/object?text=bark
 
 [
   {
