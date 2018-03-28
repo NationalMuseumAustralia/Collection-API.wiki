@@ -8,7 +8,7 @@ The Museum's collection relates to Aboriginal and Torres Strait Islander history
 
 ### Beta release
 
-This API is currently in active development for a public release in 2018.  We'd love you to try it out, but please note that it may change without notice during the current Beta release.
+This API is in active development for a public release in 2018.  We'd love you to try it out, but please note that it may change without notice during the current Beta release.
 
 ### Warning
 The API contains names and images of deceased Aboriginal and Torres Strait Islander people. Some older records contain images and terms that are now considered inappropriate and do not reflect the views of the National Museum.
@@ -36,6 +36,12 @@ so you can view the API response directly in your browser, for example JSONView 
 [Chrome](https://chrome.google.com/webstore/detail/jsonview/chklaanhfefbnpoihckbnefhakgolnmc?hl=en) |
 [Firefox](https://addons.mozilla.org/en-US/firefox/addon/jsonview/) |
 [Safari](https://extensions.apple.com/details/?id=com.acrogenesis.jsonview-56Q494QF3L).)
+
+## API explorer
+
+The best way to learn about the API is to play on the API Explorer - see the kinds of options you can use and let it build an API url for you:
+
+http://nma.conaltuohy.com/apiexplorer.html
 
 ## API endpoints
 
