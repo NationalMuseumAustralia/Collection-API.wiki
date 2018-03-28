@@ -145,3 +145,36 @@ each 'page'. Use the `offset` and `limit` query string parameters.
 * [`/object?title=bark&offset=10&limit=10`](http://nma.conaltuohy.com/xproc-z/object?title=bark&offset=10&limit=10) - page 2
 
 Note that `offset` starts from `0`.
+
+# Beta release known issues
+
+#### Metadata issues
+* Duplicate images in object records
+* Object simple format - associated places and associated dates appear under contributor
+
+#### Missing metadata
+
+| Entity | Unsearchable | Missing fields |
+| ------ | ------------ | -------------- |
+| Object | Gallery location, all media metadata | Simple format: gallery location, media mime type, media dimensions |
+| Party  | Name components, other names | Simple format: middle name, other names |
+| Place  | - | Linked Art & Simple formats: individual fields for each ancestor place |
+| Narrative | All data | Narratives are not currently included |
+
+#### Object metadata fields currently not included
+* Secondary object type
+* Parent/child relationship
+* Related object
+* Date modified
+* Date released
+* Notes for production parties/places/dates
+* Web project code
+* Gallery locations 5-7
+* Web link and note
+* Licence link
+* Access restriction reason
+* Feature item flag
+* Acknowledgement flag
+* Inward loan flag
+* Free to read flag
+* NB: Piction image resolution is not available
