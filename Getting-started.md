@@ -279,14 +279,40 @@ GET http://nma.conaltuohy.com/xproc-z/object?text=bark
 
 ### Basic query syntax
 
-| Query type | Example
-| --- | ---
+| Query type | Example |
+| --- | --- |
 | Keyword | `?text=bark`
 | Phrase | `?text="bark painting"`
 | All words | `?text=bark painting`
 | Wildcards | `?text=paint*`
 | Field search | `?title=bark`
 |  | `?collection="Ruth Oldfield"`
+
+#### Searchable fields
+
+| Endpoint | Field | Searches over... |
+| --- | --- | --- |
+| `/object` | `text` | All textual content
+|           | `title` | Object label
+|           | `description` | All descriptions, incl. physical and significance
+|           | `type` | Object type, e.g. `rug`, `toy`
+|           | `creator` | Names of people or organisations who helped produce the object, incl. their role, e.g. `Designer`
+|           | `temporal` | Dates in the production of the object
+|           | `spatial` | Places where the production of the object occurred
+|           | `contributor` | Associated people or organisations, incl. their relationship, e.g. `Collector`
+|           | `contributor` | Dates associated with the object, incl. their relationship, e.g. `Date of race`
+|           | `contributor` | Places associated with the object, incl. their relationship, e.g. `Place of race`
+|           | `collection` | Collection name, e.g. `MacKenzie collection`
+|           | `medium` | Materials the object is made of, e.g. `wood`
+|           | `rights` | Rights or licences for re-use of images/media, e.g. `CC BY-NC 4.0`
+|           | `identifier` | Accession numbers, e.g. `1984.0010.0721`
+|           | `media` | IRIs of attached media (search `*` to discover if there is any)
+| `/party`  | `text` | All textual content
+|           | `name` | Name of the person or organisation
+|           | `gender` | Person's gender
+| `/place`  | `text` | All textual content
+|           | `title` | Name of the location, e.g. `Victoria, Australia`
+|           | `location` | Geo coordinates, e.g. `-12.2528,136.892`
 
 ### Pagination
 
