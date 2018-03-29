@@ -25,6 +25,8 @@ The Museum does not own copyright for all digital images or media in the API. Ea
 | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) | Creative Commons non-commercial use | Media may *only* be used non-commercially, *with* attribution
 | [All Rights Reserved](http://rightsstatements.org/vocab/InC/1.0/) | All Rights Reserved | Media may *not* be used without permission of the copyright holder
 
+If no media rights or licence is specified, then it is to be All Rights Reserved and the media may *not* be used without permission of the copyright holder.
+
 # Basic API usage
 
 ## API explorer
