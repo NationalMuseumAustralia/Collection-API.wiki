@@ -39,6 +39,12 @@
 | ------ | -------- |
 | Binary | `/usr/local/xmlcalabash` |
 
+### Jena
+
+| Files  | Location |
+| ------ | -------- |
+| Binary | `/usr/local/jena` |
+
 ### XSpec
 
 | Files  | Location |
