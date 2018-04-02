@@ -330,13 +330,14 @@ Note that `offset` starts from `0`.
 
 #### Metadata issues
 * Duplicate images in object records
-* Object simple format - associated places and associated dates appear under contributor
+* Object simple format - associated places and associated dates appear under contributor, associated dates are missing
+* The `/place` endpoint is non-operational
 
 #### Missing metadata
 
 | Entity | Unsearchable | Missing fields |
 | ------ | ------------ | -------------- |
-| Object | Gallery location, all media metadata | Simple format: gallery location, media mime type, media dimensions |
+| Object | Named people fields, association notes, gallery location, all media metadata | Simple format: gallery location, media mime type, media dimensions |
 | Party  | Name components, other names | Simple format: middle name, other names |
 | Place  | - | Linked Art & Simple formats: individual fields for each ancestor place |
 | Narrative | All data | Narratives are not currently included |
