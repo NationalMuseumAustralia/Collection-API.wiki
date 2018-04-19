@@ -106,6 +106,8 @@
 |WebLinks|(container element)|
 |► NotText0|URL to any related links or references|
 |► NotType_tab| List of notes of type ‘Web Link’ put into the objects ‘Notes’ tab|
+|OnDisplay|Whether the object is on display at the Musuem|
+|DisplayGallery|Which of the Museum's galleries the object is on display in|
 |Location|(container element)|
 |LocCurrentLocationRef .LocLevel1|1st level of the object location hierarchy|
 |LocCurrentLocationRef .LocLevel2|2nd level of the object location hierarchy|
