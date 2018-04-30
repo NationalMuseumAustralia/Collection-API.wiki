@@ -452,6 +452,8 @@ Note: If a record is missing a value for the field you choose to sort on, then i
 
 #### Missing metadata
 
+We are in the process of releasing records to the API. The Beta release currently has 30,000 of the 80,000 object records in the museum catalogue. This means narratives may contain links to objects that do not appear in the API yet (so will return an HTTP 404 Not Found error).
+
 | Entity | Missing fields | Unsearchable | 
 | ------ | ------------ | -------------- |
 | Object | Simple format: gallery location, media mime type, media dimensions | Gallery location, media details | 
