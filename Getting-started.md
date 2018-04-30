@@ -54,7 +54,7 @@ The API is usable without authentication in small to medium applications - up to
 ## API endpoints
 
 * [`/object`](http://nma.conaltuohy.com/xproc-z/object?title=*) - the museum catalogue
-* [`/narrative`](http://nma.conaltuohy.com/xproc-z/narrative?title=*) - narratives by museum staff about a featured topic
+* [`/narrative`](http://nma.conaltuohy.com/xproc-z/narrative?title=*) - narratives by Museum staff about a featured topic
 * [`/party`](http://nma.conaltuohy.com/xproc-z/party?name=*) - people and organisations associated with collection items
 * [`/place`](http://nma.conaltuohy.com/xproc-z/place?title=*) - locations associated with collection items
 * [`/collection`](http://nma.conaltuohy.com/xproc-z/collection?title=*) - sub-collections within the museum catalogue
@@ -313,11 +313,11 @@ GET http://nma.conaltuohy.com/xproc-z/object?text=bark
 |           | `identifier` | Accession numbers, e.g. `1984.0010.0721`
 |           | `media` | IRIs of attached media (search `*` to discover items with media attached)
 |           | `modified` | Dates when records were last modified in the museum catalogue
-|           | `issued` | Dates when records were released on to the museum's Collection Explorer website
+|           | `issued` | Dates when records were released on to the Museum's Collection Explorer website
 |           | `contentDescription` | Descriptions of collection items
 |           | `physicalDescription` | Physical descriptions of collection items
-|           | `significanceStatement` | Contextual descriptions explaining why collection items were collected
-|           | `educationalSignificance` | Statements on the significance of collections and the items in them
+|           | `educationalSignificance` | Contextual descriptions explaining why collection items were collected
+|           | `significanceStatement` | Statements on the significance of collections and the items in them
 | `/narrative`  | `text` | All textual content
 |               | `title` | Narrative labels
 |               | `description` | Narrative text
