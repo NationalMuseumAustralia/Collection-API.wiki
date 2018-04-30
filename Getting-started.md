@@ -329,6 +329,25 @@ GET http://nma.conaltuohy.com/xproc-z/object?text=bark
 |           | `title` | Names of locations, e.g. `Victoria, Australia`
 |           | `location` | Geo coordinates, e.g. `-12.2528,136.892`
 
+#### Reverse-searchable fields
+
+These fields only search over record IDs to discover known-related records. For example, if you have a person's party ID `12473`, you can search for that ID in the `creator_id` field to find all collection items that this person created.
+
+```json
+GET http://nma.conaltuohy.com/xproc-z/object?creator_id=12473
+```
+
+| Endpoint | Field | Use a.. | To retrieve... |
+| --- | --- | --- | --- |
+| `/object` | `creator_id` | party ID | Collection items created by this party
+|           | `contributor_id` | party ID | Collection items that this party is associated with
+|           | `spatial_id` | place ID | Collection items produced in, or associated with, this place
+|           | `collection_id` | collection ID | Collection items in this collection
+|           | `media_id` | media ID | Collection items that this media represents
+| `/narrative`  | `aggregates_id` | object id | Narratives that this object appears in
+|               | `narrative_isPartOf_id` | narrative ID | Child narratives (that are part of this narrative)
+|               | `narrative_hasPart_id` | narrative ID | The parent narrative (that this narrative is part of)
+
 ### Pagination
 
 You can retrieve large result sets in chunks by making multiple requests to retrieve
