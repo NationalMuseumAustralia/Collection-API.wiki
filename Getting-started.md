@@ -405,30 +405,18 @@ Note: If a record is missing a value for the field you choose to sort on, then i
 
 # Beta release known issues
 
-#### Metadata issues
-* Duplicate images in object records
-* Object simple format - associated places and associated dates appear under contributor
-
 #### Missing metadata
 
-| Entity | Unsearchable | Missing fields |
+| Entity | Missing fields | Unsearchable | 
 | ------ | ------------ | -------------- |
-| Object | Association notes, gallery location, all media metadata | Simple format: gallery location, media mime type, media dimensions |
-| Party  | Name components, other names | Simple format: middle name, other names |
-| Place  | - | Linked Art & Simple formats: individual fields for each ancestor place |
-| Narrative | All data | Narratives are not currently included |
+| Object | Simple format: gallery location, media mime type, media dimensions | Gallery location, media details | 
+| Place  | Linked Art & Simple formats: individual fields for each ancestor place | - |
 
 #### Object metadata fields currently not included
-* Secondary object type
 * Parent/child relationship
 * Related object
-* Date modified
-* Date released
-* Notes for production parties/places/dates
 * Web project code
-* Gallery locations 5-7
 * Web link and note
-* Licence link
 * Access restriction reason
 * Feature item flag
 * Acknowledgement flag
