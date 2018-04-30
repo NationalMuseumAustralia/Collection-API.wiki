@@ -54,8 +54,10 @@ The API is usable without authentication in small to medium applications - up to
 ## API endpoints
 
 * [`/object`](http://nma.conaltuohy.com/xproc-z/object?title=*) - the museum catalogue
+* [`/narrative`](http://nma.conaltuohy.com/xproc-z/narrative?title=*) - narratives by museum staff about a featured topic
 * [`/party`](http://nma.conaltuohy.com/xproc-z/party?name=*) - people and organisations associated with collection items
 * [`/place`](http://nma.conaltuohy.com/xproc-z/place?title=*) - locations associated with collection items
+* [`/collection`](http://nma.conaltuohy.com/xproc-z/collection?title=*) - sub-collections within the museum catalogue
 * [`/media`](http://nma.conaltuohy.com/xproc-z/media?id=*) - images and other media associated with collection items
 
 ## Responses
