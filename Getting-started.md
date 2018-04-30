@@ -249,8 +249,9 @@ GET http://nma.conaltuohy.com/xproc-z/place/1489
 Field | Type   | Description | Example |
 ---   | ---    | ---         | ---     |
 id    | int    | Persistent internal ID | `12345` |
-type  | string | The object type | `object`, `party` |
-title | string | The object label  | `Bark canoe` |
+type  | string | The entity type | `object`, `party` |
+title | string | The entity label  | `Bark canoe` |
+_meta | object | Metadata record attributes | `{modified:"2018-04-20"}` |
 
 # Searching
 
