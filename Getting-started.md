@@ -368,7 +368,7 @@ each 'page'. Use the `offset` and `limit` query string parameters.
 
 Notes:
 * `offset` starts from `0`
-* `limit` defaults to 50, and has a maximum value of 100
+* `limit` defaults to `50`, and has a maximum value of `100`
 * the query response includes an HTTP header `Link` containing a pre-built link to follow to retrieve the next page of results:
 
 ```
@@ -384,13 +384,13 @@ Search query results are presented in relevance order (the closest matches appea
 
 You can choose a different order by adding a `sort` query string parameter with the field to sort on (see below) and in which direction: `asc`-ending or `desc`-ending. Use a space before the direction (as either `+` or `%20`).
 
-Note: If a record is missing a value for the field you choose to sort on, then it is removed from the results during re-sorting.
-
 ```json
 GET http://nma.conaltuohy.com/object?text=bark&sort=title_sort+asc
 ```
 
-| Endpoint     | Field | Sorts on... |
+Note: If a record is missing a value for the field you choose to sort on, then it is removed from the results during re-sorting.
+
+| Endpoint     | Sort field | Sorts on... |
 | ---          | --- | --- |
 | `/object`    | \[none\] | Query relevance (default)
 |              | `title_sort` | Collection item labels
