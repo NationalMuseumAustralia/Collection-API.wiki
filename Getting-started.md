@@ -53,12 +53,17 @@ The API is usable without authentication in small to medium applications - up to
 
 ## API endpoints
 
-* [`/object`](http://nma.conaltuohy.com/object?title=*) - the museum catalogue
-* [`/narrative`](http://nma.conaltuohy.com/narrative?title=*) - narratives by Museum staff about a featured topic
+##### Museum content
+* [`/object`](http://nma.conaltuohy.com/object?title=*) - the museum catalogue plus images/media
+* [`/narrative`](http://nma.conaltuohy.com/narrative?title=*) - narratives by Museum staff about featured topics
+
+##### Details of related entities
 * [`/party`](http://nma.conaltuohy.com/party?name=*) - people and organisations associated with collection items
 * [`/place`](http://nma.conaltuohy.com/place?title=*) - locations associated with collection items
 * [`/collection`](http://nma.conaltuohy.com/collection?title=*) - sub-collections within the museum catalogue
 * [`/media`](http://nma.conaltuohy.com/media?id=*) - images and other media associated with collection items
+
+Note: Museum content records (from `/object` and `/narrative`) include enough details for the basic display of collection items and their images, creators, names, places, etc. If you need more details you can make extra calls to the other endpoints.
 
 ## Responses
 
@@ -292,8 +297,7 @@ GET http://nma.conaltuohy.com/object?text=bark
 | Any words (or) | `?text=bark&text=wood`
 | Wildcards | `?text=paint*`
 | | `?modified=2018-04-*`
-| Field search | `?title=bark`
-|  | `?collection="Ruth Oldfield"`
+| Field search | `?title=bark&collection="Ruth Oldfield"`
 
 #### Searchable fields
 
