@@ -10,7 +10,7 @@ The Museum's collection relates to Aboriginal and Torres Strait Islander history
 
 ### Beta release
 
-This API is in active development for a public release in 2018.  We'd love you to try it out, but please note that it may change without notice during the current Beta release.
+This API is in active development for a public release in 2018.  We'd love you to try it out, but please note that it may change without notice during the current Beta release (see Known Issues below).
 
 ### Warning
 The API contains names and images of deceased Aboriginal and Torres Strait Islander people. Some older records contain images and terms that are now considered inappropriate and do not reflect the views of the National Museum.
