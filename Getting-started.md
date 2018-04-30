@@ -288,8 +288,10 @@ GET http://nma.conaltuohy.com/xproc-z/object?text=bark
 | --- | --- |
 | Keyword | `?text=bark`
 | Phrase | `?text="bark painting"`
-| All words | `?text=bark painting`
+| All words (and) | `?text=bark painting`
+| Any words (or) | `?text=bark&text=wood`
 | Wildcards | `?text=paint*`
+| | `?modified=2018-04-*`
 | Field search | `?title=bark`
 |  | `?collection="Ruth Oldfield"`
 
@@ -298,25 +300,33 @@ GET http://nma.conaltuohy.com/xproc-z/object?text=bark
 | Endpoint | Field | Searches over... |
 | --- | --- | --- |
 | `/object` | `text` | All textual content
-|           | `title` | Object label
-|           | `description` | All descriptions, incl. physical and significance
-|           | `type` | Object type, e.g. `rug`, `toy`
-|           | `creator` | Names of people or organisations who helped produce the object, incl. their role, e.g. `Designer`
-|           | `temporal` | Dates in the production of the object
-|           | `spatial` | Places where the production of the object occurred
+|           | `title` | Collection item labels
+|           | `description` | All descriptions, incl. physical and significance (see below)
+|           | `additionalType` | Collection item types, e.g. `rug`, `toy`
+|           | `creator` | Names of people or organisations who helped produce collection items, incl. their role, e.g. `Designer`
 |           | `contributor` | Associated people or organisations, incl. their relationship, e.g. `Collector`
-|           | `contributor` | Dates associated with the object, incl. their relationship, e.g. `Date of race`
-|           | `contributor` | Places associated with the object, incl. their relationship, e.g. `Place of race`
-|           | `collection` | Collection name, e.g. `MacKenzie collection`
-|           | `medium` | Materials the object is made of, e.g. `wood`
-|           | `rights` | Rights or licences for re-use of images/media, e.g. `CC BY-NC 4.0`
+|           | `temporal` | Dates associated with collection items, incl. their relationship, e.g. `Date of race`
+|           | `spatial` | Places associated with collection items, incl. their relationship, e.g. `Place of race`
+|           | `collection` | Collection names, e.g. `MacKenzie collection`
+|           | `medium` | Materials collection items are made of, e.g. `wood`
+|           | `rights` | Rights or licences for re-use of images/media, e.g. `CC BY-NC-SA 4.0`
 |           | `identifier` | Accession numbers, e.g. `1984.0010.0721`
-|           | `media` | IRIs of attached media (search `*` to discover if there is any)
+|           | `media` | IRIs of attached media (search `*` to discover items with media attached)
+|           | `modified` | Dates when records were last modified in the museum catalogue
+|           | `issued` | Dates when records were released on to the museum's Collection Explorer website
+|           | `contentDescription` | Descriptions of collection items
+|           | `physicalDescription` | Physical descriptions of collection items
+|           | `significanceStatement` | Contextual descriptions explaining why collection items were collected
+|           | `educationalSignificance` | Statements on the significance of collections and the items in them
+| `/narrative`  | `text` | All textual content
+|               | `title` | Narrative labels
+|               | `description` | Narrative text
+|               | `modified` | Dates that records were last modified in the museum catalogue
 | `/party`  | `text` | All textual content
-|           | `name` | Name of the person or organisation
+|           | `name` | Names of people or organisations
 |           | `gender` | Person's gender
 | `/place`  | `text` | All textual content
-|           | `title` | Name of the location, e.g. `Victoria, Australia`
+|           | `title` | Names of locations, e.g. `Victoria, Australia`
 |           | `location` | Geo coordinates, e.g. `-12.2528,136.892`
 
 ### Pagination
