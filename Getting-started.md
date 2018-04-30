@@ -348,6 +348,16 @@ GET http://nma.conaltuohy.com/object?creator_id=12473
 |               | `narrative_isPartOf_id` | narrative ID | Child narratives (that are part of this narrative)
 |               | `narrative_hasPart_id` | narrative ID | The parent narrative (that this narrative is part of)
 
+### Results count
+
+The number of results found for your query appears in an HTTP response header `Result-Count`:
+
+```
+GET http://nma.conaltuohy.com/object?text=bark
+
+Result-Count: 2091
+```
+
 ### Pagination
 
 You can retrieve large result sets in chunks by making multiple requests to retrieve
@@ -356,13 +366,23 @@ each 'page'. Use the `offset` and `limit` query string parameters.
 * [`/object?title=bark&offset=0&limit=10`](http://nma.conaltuohy.com/object?title=bark&offset=0&limit=10) - page 1
 * [`/object?title=bark&offset=10&limit=10`](http://nma.conaltuohy.com/object?title=bark&offset=10&limit=10) - page 2
 
-Note that `offset` starts from `0`.
+Notes:
+* `offset` starts from `0`
+* `limit` defaults to 50, and has a maximum value of 100
+* the query response includes an HTTP header `Link` containing a pre-built link to follow to retrieve the next page of results:
+
+```
+GET http://nma.conaltuohy.com/object?text=bark&offset=40&limit=10
+
+Result-Count: 2091
+Link: <object?text=bark&offset=50&limit=10>; rel=next
+```
 
 ### Sorting
 
 Search query results are presented in relevance order (the closest matches appear first).
 
-You can choose a different order by adding a `sort` parameter with the field to sort on (see below) and in which direction: `asc`-ending or `desc`-ending. Use a space before the direction (as either `+` or `%20`).
+You can choose a different order by adding a `sort` query string parameter with the field to sort on (see below) and in which direction: `asc`-ending or `desc`-ending. Use a space before the direction (as either `+` or `%20`).
 
 Note: If a record is missing a value for the field you choose to sort on, then it is removed from the results during re-sorting.
 
