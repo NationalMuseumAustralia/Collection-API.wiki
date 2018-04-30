@@ -19,11 +19,11 @@ The API contains names and images of deceased Aboriginal and Torres Strait Islan
 The Museum does not own copyright for all digital images or media in the API. Each record contains details of the media rights or media access licence available:
 
 | Code | Rights or licence | Media usage |
-| - | - | - |
-| [Public Domain](https://creativecommons.org/publicdomain/mark/1.0/) | Public Domain | Media may be used for any purpose (including commercially), no attribution is necessary |
-| [CC BY-SA 4.0](https://creativecommons.org/licenses/by/4.0/) | Creative Commons commercial use | Media may be used for any purpose (including commercially), *with* attribution and any changes re-distributed under the same licence |
-| [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc/4.0/) | Creative Commons non-commercial use | Media may *only* be used non-commercially, *with* attribution and any changes re-distributed under the same licence
-| [All Rights Reserved](http://rightsstatements.org/vocab/InC/1.0/) | All Rights Reserved | Media may *not* be used without permission of the copyright holder
+| --------------- | - | - |
+| [`Public Domain`](https://creativecommons.org/publicdomain/mark/1.0/) | Public Domain | Media may be used for any purpose (including commercially), no attribution is necessary |
+| [`CC BY-SA 4.0`](https://creativecommons.org/licenses/by/4.0/) | Creative Commons commercial use | Media may be used for any purpose (including commercially), *with* attribution and any changes re-distributed under the same licence |
+| [`CC BY-NC-SA 4.0`](https://creativecommons.org/licenses/by-nc/4.0/) | Creative Commons non-commercial use | Media may *only* be used non-commercially, *with* attribution and any changes re-distributed under the same licence
+| [`All Rights Reserved`](http://rightsstatements.org/vocab/InC/1.0/) | All Rights Reserved | Media may *not* be used without permission of the copyright holder
 
 If no media rights or licence is specified, then the copyright is [All Rights Reserved](http://rightsstatements.org/vocab/InC/1.0/) and the media may *not* be used without permission of the copyright holder.
 
