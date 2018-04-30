@@ -98,11 +98,15 @@ GET http://nma.conaltuohy.com/object/14693
   "type": "object",
   "additionalType": "Glass plate negatives",
   "title": "Glass plate negative - Bush scene, Bathurst Island, Northern Territory. The stringy-bark has had its bark removed for the purpose of constructing a canoe, photographed by Herbert Basedow, 1911",
-  "collection": "Dr Herbert Basedow collection",
+  "collection": {
+    "id": "2066",
+    "type": "collection",
+    "title": "Dr Herbert Basedow collection"
+  },
   "identifier": "1985.0060.3696",
   "medium": [
-    "Glass",
-    "Photographic emulsion"
+    "Photographic emulsion",
+    "Glass"
   ],
   "extent": {
     "type": "Measurement",
@@ -117,8 +121,8 @@ GET http://nma.conaltuohy.com/object/14693
       "id": "81115",
       "type": "Person",
       "title": "Dr Herbert Basedow",
-      "interactionType": "Production",
-      "roleName": "Photographer"
+      "roleName": "Photographer",
+      "interactionType": "Production"
     }
   ],
   "spatial": [
@@ -126,24 +130,17 @@ GET http://nma.conaltuohy.com/object/14693
       "id": "80110",
       "type": "Place",
       "title": "Australia",
+      "roleName": "Place designed",
       "interactionType": "Production",
-      "roleName": "Place designed"
+      "location": "-25.2744,133.775"
     }
   ],
   "temporal": [
     {
       "type": "Event",
       "title": "1911",
-      "interactionType": "Production",
-      "roleName": "Date photographed"
-    }
-  ],
-  "contributor": [
-    {
-      "id": "80110",
-      "type": "Place",
-      "title": "Australia",
-      "roleName": "Place depicted"
+      "roleName": "Date photographed",
+      "interactionType": "Production"
     }
   ],
   "hasVersion": [
@@ -151,15 +148,9 @@ GET http://nma.conaltuohy.com/object/14693
       "id": "MA22994856",
       "type": "StillImage",
       "identifier": "http://nma.conaltuohy.com/media/MA22994856#",
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rightsTitle": "Public Domain",
       "hasVersion": [
-        {
-          "type": "StillImage",
-          "identifier": "http://collectionsearch.nma.gov.au/nmacs-image-download/piction/dams_data/prodderiv5/Working%20Masters/nma.img-ci20082027-096-wm-vs2_o5.jpg"
-        },
-        {
-          "type": "StillImage",
-          "identifier": "http://collectionsearch.nma.gov.au/nmacs-image-download/piction/dams_data/prodderiv4/Working%20Masters/nma.img-ci20082027-096-wm-vs2_o4.jpg"
-        },
         {
           "type": "StillImage",
           "version": "large image",
@@ -185,15 +176,9 @@ GET http://nma.conaltuohy.com/object/14693
       "id": "MA22993676",
       "type": "StillImage",
       "identifier": "http://nma.conaltuohy.com/media/MA22993676#",
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rightsTitle": "Public Domain",
       "hasVersion": [
-        {
-          "type": "StillImage",
-          "identifier": "http://collectionsearch.nma.gov.au/nmacs-image-download/piction/dams_data/prodderiv5/Working%20Masters/nma.img-ci20082027-096-wm-vs1_o5.jpg"
-        },
-        {
-          "type": "StillImage",
-          "identifier": "http://collectionsearch.nma.gov.au/nmacs-image-download/piction/dams_data/prodderiv4/Working%20Masters/nma.img-ci20082027-096-wm-vs1_o4.jpg"
-        },
         {
           "type": "StillImage",
           "version": "large image",
@@ -215,7 +200,47 @@ GET http://nma.conaltuohy.com/object/14693
         }
       ]
     }
-  ]
+  ],
+  "_meta": {
+    "modified": "2018-04-03",
+    "issued": "2008-10-14",
+    "hasFormat": "http://collectionsearch.nma.gov.au/object/14693"
+  }
+}
+```
+
+#### Narrative
+
+```json
+GET http://nma.conaltuohy.com/narrative/2462
+
+{
+  "id": "2462",
+  "type": "narrative",
+  "title": "Bark Paintings",
+  "isPartOf": [
+    {
+      "id": "2429",
+      "type": "narrative",
+      "title": "Mediums"
+    }
+  ],
+  "aggregates": [
+    {
+      "id": "146615",
+      "type": "object",
+      "title": "Bark painting titled Kingfisher and Mangrove Tree"
+    },
+    {
+      "id": "147352",
+      "type": "object",
+      "title": "Bark painting depicting double Wandjinas."
+    }
+  ],
+  "_meta": {
+    "modified": "2018-03-21",
+    "hasFormat": "http://collectionsearch.nma.gov.au/set/2462"
+  }
 }
 ```
 
@@ -229,7 +254,11 @@ GET http://nma.conaltuohy.com/party/12473
   "type": "party",
   "name": "Mildred M. Turner",
   "givenName": "Mildred",
+  "middleName": "Mary",
   "familyName": "Turner",
+  "alternativeNames": [
+    "Mildred Mary Raymond"
+  ],
   "gender": "female"
 }
 ```
@@ -244,6 +273,18 @@ GET http://nma.conaltuohy.com/place/1489
   "type": "place",
   "title": "Yirrkala, East Arnhem Land, Northern Territory, Australia",
   "location": "-12.2528,136.892"
+}
+```
+
+#### Collection
+
+```json
+GET http://nma.conaltuohy.com/collection/2066
+
+{
+  "id": "2066",
+  "type": "collection",
+  "title": "Dr Herbert Basedow collection"
 }
 ```
 
