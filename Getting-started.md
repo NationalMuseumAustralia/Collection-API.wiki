@@ -358,6 +358,31 @@ each 'page'. Use the `offset` and `limit` query string parameters.
 
 Note that `offset` starts from `0`.
 
+### Sorting
+
+Search query results are presented in relevance order (the closest matches appear first).
+
+You can choose a different order by adding a `sort` parameter with the field to sort on (see below) and in which direction: `asc`-ending or `desc`-ending. Use a space before the direction (as either `+` or `%20`).
+
+Note: If a record is missing a value for the field you choose to sort on, then it is removed from the results during re-sorting.
+
+```json
+GET http://nma.conaltuohy.com/object?text=bark&sort=title_sort+asc
+```
+
+| Endpoint     | Field | Sorts on... |
+| ---          | --- | --- |
+| `/object`    | \[none\] | Query relevance (default)
+|              | `title_sort` | Collection item labels
+|              | `modified_sort` | Dates when records were last modified in the museum catalogue
+| `/narrative` | \[none\] | Query relevance (default)
+|              | `title_sort` | Narrative labels
+|              | `modified_sort` | Dates that records were last modified in the museum catalogue
+| `/place`     | \[none\] | Query relevance (default)
+|              | `title_sort` | Names of locations, e.g. `Victoria, Australia`
+| `/collection` | \[none\] | Query relevance (default)
+|               | `title_sort` | Collection names
+
 # Beta release known issues
 
 #### Metadata issues
