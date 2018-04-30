@@ -39,7 +39,7 @@ http://nma.conaltuohy.com/apiexplorer.html
 
 You can use the API directly in your application or web browser without authentication:
 
-http://nma.conaltuohy.com/xproc-z/object?title=bark
+http://nma.conaltuohy.com/object?title=bark
 
 (If your browser asks you to save a file, you may need to install an extension
 so you can view the API response directly in your browser, for example JSONView for
@@ -53,12 +53,12 @@ The API is usable without authentication in small to medium applications - up to
 
 ## API endpoints
 
-* [`/object`](http://nma.conaltuohy.com/xproc-z/object?title=*) - the museum catalogue
-* [`/narrative`](http://nma.conaltuohy.com/xproc-z/narrative?title=*) - narratives by Museum staff about a featured topic
-* [`/party`](http://nma.conaltuohy.com/xproc-z/party?name=*) - people and organisations associated with collection items
-* [`/place`](http://nma.conaltuohy.com/xproc-z/place?title=*) - locations associated with collection items
-* [`/collection`](http://nma.conaltuohy.com/xproc-z/collection?title=*) - sub-collections within the museum catalogue
-* [`/media`](http://nma.conaltuohy.com/xproc-z/media?id=*) - images and other media associated with collection items
+* [`/object`](http://nma.conaltuohy.com/object?title=*) - the museum catalogue
+* [`/narrative`](http://nma.conaltuohy.com/narrative?title=*) - narratives by Museum staff about a featured topic
+* [`/party`](http://nma.conaltuohy.com/party?name=*) - people and organisations associated with collection items
+* [`/place`](http://nma.conaltuohy.com/place?title=*) - locations associated with collection items
+* [`/collection`](http://nma.conaltuohy.com/collection?title=*) - sub-collections within the museum catalogue
+* [`/media`](http://nma.conaltuohy.com/media?id=*) - images and other media associated with collection items
 
 ## Responses
 
@@ -86,7 +86,7 @@ Each API endpoint provides two data formats:
 #### Object
 
 ```json
-GET http://nma.conaltuohy.com/xproc-z/object/14693
+GET http://nma.conaltuohy.com/object/14693
 
 {
   "id": "14693",
@@ -145,7 +145,7 @@ GET http://nma.conaltuohy.com/xproc-z/object/14693
     {
       "id": "MA22994856",
       "type": "StillImage",
-      "identifier": "http://nma.conaltuohy.com/xproc-z/media/MA22994856#",
+      "identifier": "http://nma.conaltuohy.com/media/MA22994856#",
       "hasVersion": [
         {
           "type": "StillImage",
@@ -179,7 +179,7 @@ GET http://nma.conaltuohy.com/xproc-z/object/14693
     {
       "id": "MA22993676",
       "type": "StillImage",
-      "identifier": "http://nma.conaltuohy.com/xproc-z/media/MA22993676#",
+      "identifier": "http://nma.conaltuohy.com/media/MA22993676#",
       "hasVersion": [
         {
           "type": "StillImage",
@@ -217,7 +217,7 @@ GET http://nma.conaltuohy.com/xproc-z/object/14693
 #### Party
 
 ```json
-GET http://nma.conaltuohy.com/xproc-z/party/12473
+GET http://nma.conaltuohy.com/party/12473
 
 {
   "id": "12473",
@@ -232,7 +232,7 @@ GET http://nma.conaltuohy.com/xproc-z/party/12473
 #### Place
 
 ```json
-GET http://nma.conaltuohy.com/xproc-z/place/1489
+GET http://nma.conaltuohy.com/place/1489
 
 {
   "id": "1489",
@@ -258,7 +258,7 @@ _meta | object | Metadata record attributes | `{modified:"2018-04-20"}` |
 Specify your query terms in the `text` query string parameter.
 
 ```json
-GET http://nma.conaltuohy.com/xproc-z/object?text=bark
+GET http://nma.conaltuohy.com/object?text=bark
 
 [
   {
@@ -334,7 +334,7 @@ GET http://nma.conaltuohy.com/xproc-z/object?text=bark
 These fields only search over record IDs to discover known-related records. For example, if you have a person's party ID `12473`, you can search for that ID in the `creator_id` field to find all collection items that this person created.
 
 ```json
-GET http://nma.conaltuohy.com/xproc-z/object?creator_id=12473
+GET http://nma.conaltuohy.com/object?creator_id=12473
 ```
 
 | Endpoint | Field | Use a.. | To retrieve... |
@@ -353,8 +353,8 @@ GET http://nma.conaltuohy.com/xproc-z/object?creator_id=12473
 You can retrieve large result sets in chunks by making multiple requests to retrieve
 each 'page'. Use the `offset` and `limit` query string parameters.
 
-* [`/object?title=bark&offset=0&limit=10`](http://nma.conaltuohy.com/xproc-z/object?title=bark&offset=0&limit=10) - page 1
-* [`/object?title=bark&offset=10&limit=10`](http://nma.conaltuohy.com/xproc-z/object?title=bark&offset=10&limit=10) - page 2
+* [`/object?title=bark&offset=0&limit=10`](http://nma.conaltuohy.com/object?title=bark&offset=0&limit=10) - page 1
+* [`/object?title=bark&offset=10&limit=10`](http://nma.conaltuohy.com/object?title=bark&offset=10&limit=10) - page 2
 
 Note that `offset` starts from `0`.
 
