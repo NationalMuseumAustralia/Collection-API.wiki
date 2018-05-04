@@ -91,3 +91,17 @@
 | ------ | -------- |
 | Binary | `/etc/konga` |
 | Config | `/etc/konga/config` |
+
+### Webmin
+
+| Files  | Location |
+| ------ | -------- |
+| Binary | `/etc/webmin` `/usr/share/webmin` |
+
+### Nagios
+
+| Files  | Location |
+| ------ | -------- |
+| Binary | `/usr/local/nagios` |
+| Config | `/usr/local/nagios/etc` |
+| Logs   | `/usr/local/nagios/var/nagios.log` |
