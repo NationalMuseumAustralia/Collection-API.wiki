@@ -67,3 +67,27 @@
 | UI     | http://nma.conaltuohy.com/xproc-z/ |
 | App    | `/etc/xproc-z/NMA-API` (git clone) |
 | Binary | `/etc/xproc-z` |
+
+### Kong
+
+| Files  | Location |
+| ------ | -------- |
+| Binary | `/usr/local/kong` |
+| Config | `/etc/kong` |
+| Data   | PostgreSQL |
+| Logs   | `/usr/local/kong/logs` |
+
+### PostgreSQL
+
+| Files  | Location |
+| ------ | -------- |
+| Binary | `/usr/lib/postgresql` |
+| Data   | `/var/lib/postgresql` |
+| Logs   | `/var/log/postgresql` |
+
+### Konga
+
+| Files  | Location |
+| ------ | -------- |
+| Binary | `/etc/konga` |
+| Config | `/etc/konga/config` |
