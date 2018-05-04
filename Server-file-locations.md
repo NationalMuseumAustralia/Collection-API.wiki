@@ -105,3 +105,10 @@
 | Binary | `/usr/local/nagios` |
 | Config | `/usr/local/nagios/etc` |
 | Logs   | `/usr/local/nagios/var/nagios.log` |
+
+### GoAccess
+
+| Files  | Location |
+| ------ | -------- |
+| Binary | `/usr/bin/goaccess*` |
+| Config | `/etc/goaccess.conf` |
