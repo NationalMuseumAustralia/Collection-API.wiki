@@ -1,12 +1,9 @@
-# NMA Collections API
+# Collections API
 
-The NMA Collections API gives your system access to over 80,000 items in the
-National Museum of Australia's
-[Collection Explorer](http://collectionsearch.nma.gov.au/).
+The National Museum of Australia's Collections API gives access to over 80,000 object records in the
+Museum's collection including 20,000 images that are either in the Public Domain or available for use under a Creative Commons licence. Most of these objects can also be viewed on [Collection Explorer](http://collectionsearch.nma.gov.au/).
 
-The Museum's collection relates to Aboriginal and Torres Strait Islander history and culture, Australia’s history and society since 1788, and the interaction of people with the environment.
-
-[Try out the NMA API](http://nma.conaltuohy.com/apiexplorer.html)
+[Trial the Collections API](http://nma.conaltuohy.com/apiexplorer.html)
 
 ### Beta release
 
