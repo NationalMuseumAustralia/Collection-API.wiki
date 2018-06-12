@@ -28,7 +28,7 @@ If no media rights or licence is specified, then the copyright is [All Rights Re
 
 The best way to learn about our Collection API is to play with the Collection API Explorer. It shows you the available search options and builds an API URL for you. 
 
-[Collection API Explorer] (http://nma.conaltuohy.com/apiexplorer.html)
+[Collection API Explorer](http://nma.conaltuohy.com/apiexplorer.html)
 
 ## Access
 
