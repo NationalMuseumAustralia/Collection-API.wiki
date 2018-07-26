@@ -28,13 +28,13 @@ If no media rights or licence is specified, then the copyright is [All Rights Re
 
 The best way to learn about our Collection API is to play with the Collection API Explorer. It shows you the available search options and builds an API URL for you. 
 
-[Collection API Explorer](http://nma.conaltuohy.com/apiexplorer.html)
+[Collection API Explorer](http://nma-dev.conaltuohy.com/apiexplorer.html)
 
 ## Access
 
 You can use the API directly in your application or web browser without authentication:
 
-http://nma.conaltuohy.com/object?title=bark
+http://nma-dev.conaltuohy.com/object?title=bark
 
 (If your browser asks you to save a file, you may need to install an extension
 so you can view the API response directly in your browser, for example JSONView for
