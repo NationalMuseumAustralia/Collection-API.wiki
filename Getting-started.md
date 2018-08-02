@@ -46,6 +46,18 @@ so you can view the API response directly in your browser, for example JSONView 
 
 The API is usable without authentication in small to medium applications - up to 1 request per second. Contact us if you need an API key for higher performance.
 
+### Using an API key
+
+The API can be accessed using an API key, which provides two advantages to the user:
+
+* Rate limiting is not applied when using an API key
+* An "internal" API key allows access to certain information restricted to public users
+
+There are two ways to use an API key:
+
+* The API key can be included as a parameter in the request URI, like so: `http://nma.conaltuohy.com/object/14693&apikey=XXXXX`; this is a convenience for testing requests using a browser.
+* The recommended way to use an API key from code is to include the key as the value of an HTTP request header whose name is `apikey`.
+
 ## API endpoints
 
 ##### Museum content
