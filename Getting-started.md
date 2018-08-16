@@ -3,6 +3,7 @@
 The National Museum of Australia's Collection API gives access to over 80,000 object records in the
 Museum's collection including 20,000 images that are either in the Public Domain or available for use under a Creative Commons licence. Most of these objects can also be viewed on [Collection Explorer](http://collectionsearch.nma.gov.au/).
 
+
 ### Beta release
 
 This API is in active development for a public release in 2018.  We'd love you to try it out, but please note that it may change without notice during the current Beta release (see Known Issues below).
@@ -57,6 +58,8 @@ There are two ways to use an API key:
 
 * The API key can be included as a parameter in the request URI, like so: `http://nma.conaltuohy.com/object/14693&apikey=XXXXX`; this is a convenience for testing requests using a browser.
 * The recommended way to use an API key from code is to include the key as the value of an HTTP request header whose name is `apikey`.
+
+[Register for an API key](http://www.nma.gov.au/collections/our-apis/register)
 
 ## API endpoints
 
