@@ -157,7 +157,7 @@ GET http://data.nma.gov.au/object/14693
     {
       "id": "MA22994856",
       "type": "StillImage",
-      "identifier": "http://nma.conaltuohy.com/media/MA22994856#",
+      "identifier": "http://data.nma.gov.au/media/MA22994856#",
       "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
       "rightsTitle": "Public Domain",
       "hasVersion": [
@@ -185,7 +185,7 @@ GET http://data.nma.gov.au/object/14693
     {
       "id": "MA22993676",
       "type": "StillImage",
-      "identifier": "http://nma.conaltuohy.com/media/MA22993676#",
+      "identifier": "http://data.nma.gov.au/media/MA22993676#",
       "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
       "rightsTitle": "Public Domain",
       "hasVersion": [
@@ -222,7 +222,7 @@ GET http://data.nma.gov.au/object/14693
 #### Narrative
 
 ```json
-GET http://nma.conaltuohy.com/narrative/2462
+GET http://data.nma.gov.au/narrative/2462
 
 {
   "id": "2462",
@@ -257,7 +257,7 @@ GET http://nma.conaltuohy.com/narrative/2462
 #### Party
 
 ```json
-GET http://nma.conaltuohy.com/party/12473
+GET http://data.nma.gov.au/party/12473
 
 {
   "id": "12473",
@@ -289,7 +289,7 @@ GET http://data.nma.gov.au/place/1489
 #### Collection
 
 ```json
-GET http://nma.conaltuohy.com/collection/2066
+GET http://data.nma.gov.au/collection/2066
 
 {
   "id": "2066",
@@ -314,7 +314,7 @@ _meta | object | Metadata record attributes | `{modified:"2018-04-20"}` |
 Specify your query terms in the `text` query string parameter.
 
 ```json
-GET http://nma.conaltuohy.com/object?text=bark
+GET http://data.nma.gov.au/object?text=bark
 
 [
   {
@@ -389,7 +389,7 @@ GET http://nma.conaltuohy.com/object?text=bark
 These fields only search over record IDs to discover known-related records. For example, if you have a person's party ID `12473`, you can search for that ID in the `creator_id` field to find all collection items that this person created.
 
 ```json
-GET http://nma.conaltuohy.com/object?creator_id=12473
+GET http://data.nma.gov.au/object?creator_id=12473
 ```
 
 | Endpoint | Field | Use a.. | To retrieve... |
@@ -408,7 +408,7 @@ GET http://nma.conaltuohy.com/object?creator_id=12473
 The number of results found for your query appears in an HTTP response header `Result-Count`:
 
 ```
-GET http://nma.conaltuohy.com/object?text=bark
+GET http://data.nma.gov.au/object?text=bark
 
 Result-Count: 2091
 ```
@@ -418,8 +418,8 @@ Result-Count: 2091
 You can retrieve large result sets in chunks by making multiple requests to retrieve
 each 'page'. Use the `offset` and `limit` query string parameters.
 
-* [`/object?title=bark&offset=0&limit=10`](http://nma.conaltuohy.com/object?title=bark&offset=0&limit=10) - page 1
-* [`/object?title=bark&offset=10&limit=10`](http://nma.conaltuohy.com/object?title=bark&offset=10&limit=10) - page 2
+* [`/object?title=bark&offset=0&limit=10`](http://data.nma.gov.au/object?title=bark&offset=0&limit=10) - page 1
+* [`/object?title=bark&offset=10&limit=10`](http://data.nma.gov.au/object?title=bark&offset=10&limit=10) - page 2
 
 Notes:
 * `offset` starts from `0`
@@ -427,7 +427,7 @@ Notes:
 * the query response includes an HTTP header `Link` containing a pre-built link to follow to retrieve the next page of results:
 
 ```
-GET http://nma.conaltuohy.com/object?text=bark&offset=40&limit=10
+GET http://data.nma.gov.au/object?text=bark&offset=40&limit=10
 
 Result-Count: 2091
 Link: <object?text=bark&offset=50&limit=10>; rel=next
@@ -440,7 +440,7 @@ Search query results are presented in relevance order (the closest matches appea
 You can choose a different order by adding a `sort` query string parameter with the field to sort on (see below) and in which direction: `asc`-ending or `desc`-ending. Use a space before the direction (as either `+` or `%20`).
 
 ```json
-GET http://nma.conaltuohy.com/object?text=bark&sort=title_sort+asc
+GET http://data.nma.gov.au/object?text=bark&sort=title_sort+asc
 ```
 
 Note: If a record is missing a value for the field you choose to sort on, then it is removed from the results during re-sorting.
