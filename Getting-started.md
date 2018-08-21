@@ -29,13 +29,13 @@ If no media rights or licence is specified, then the copyright is [All Rights Re
 
 The best way to learn about our Collection API is to play with the Collection API Explorer. It shows you the available search options and builds an API URL for you. 
 
-[Collection API Explorer](http://nma-dev.conaltuohy.com/apiexplorer.html)
+[Collection API Explorer](http://www.nma.gov.au/collections/our-apis/api-explorer)
 
 ## Access
 
 You can use the API directly in your application or web browser without authentication:
 
-http://nma-dev.conaltuohy.com/object?title=bark
+http://data.nma.gov.au/object?title=bark
 
 (If your browser asks you to save a file, you may need to install an extension
 so you can view the API response directly in your browser, for example JSONView for
@@ -56,7 +56,7 @@ The API can be accessed using an API key, which provides two advantages to the u
 
 There are two ways to use an API key:
 
-* The API key can be included as a parameter in the request URI, like so: `http://nma.conaltuohy.com/object/14693&apikey=XXXXX`; this is a convenience for testing requests using a browser.
+* The API key can be included as a parameter in the request URI, like so: `http://data.nma.gov.au/object/14693&apikey=XXXXX`; this is a convenience for testing requests using a browser.
 * The recommended way to use an API key from code is to include the key as the value of an HTTP request header whose name is `apikey`.
 
 [Register for an API key](http://www.nma.gov.au/collections/our-apis/register)
@@ -64,14 +64,14 @@ There are two ways to use an API key:
 ## API endpoints
 
 ##### Museum content
-* [`/object`](http://nma.conaltuohy.com/object?title=*) - the museum catalogue plus images/media
-* [`/narrative`](http://nma.conaltuohy.com/narrative?title=*) - narratives by Museum staff about featured topics
+* [`/object`](http://data.nma.gov.au/object?title=*) - the museum catalogue plus images/media
+* [`/narrative`](http://data.nma.gov.au/narrative?title=*) - narratives by Museum staff about featured topics
 
 ##### Details of related entities
-* [`/party`](http://nma.conaltuohy.com/party?name=*) - people and organisations associated with collection items
-* [`/place`](http://nma.conaltuohy.com/place?title=*) - locations associated with collection items
-* [`/collection`](http://nma.conaltuohy.com/collection?title=*) - sub-collections within the museum catalogue
-* [`/media`](http://nma.conaltuohy.com/media?id=*) - images and other media associated with collection items
+* [`/party`](http://data.nma.gov.au/party?name=*) - people and organisations associated with collection items
+* [`/place`](http://data.nma.gov.au/place?title=*) - locations associated with collection items
+* [`/collection`](http://data.nma.gov.au/collection?title=*) - sub-collections within the museum catalogue
+* [`/media`](http://data.nma.gov.au/media?id=*) - images and other media associated with collection items
 
 Note: Museum content records (from `/object` and `/narrative`) include enough details for the basic display of collection items and their images, creators, names, places, etc. If you need more details you can make extra calls to the other endpoints.
 
@@ -101,7 +101,7 @@ Each API endpoint provides two data formats:
 #### Object
 
 ```json
-GET http://nma.conaltuohy.com/object/14693
+GET http://data.nma.gov.au/object/14693
 
 {
   "id": "14693",
@@ -276,7 +276,7 @@ GET http://nma.conaltuohy.com/party/12473
 #### Place
 
 ```json
-GET http://nma.conaltuohy.com/place/1489
+GET http://data.nma.gov.au/place/1489
 
 {
   "id": "1489",
