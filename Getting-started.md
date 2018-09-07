@@ -12,6 +12,11 @@ This API is in active development for a public release in 2018.  We'd love you t
 The API contains names and images of deceased Aboriginal and Torres Strait Islander people. Some older records contain images and terms that are now considered inappropriate and do not reflect the views of the National Museum.
 
 ### Copyright
+
+#### Data
+The metadata records in the API are copyright to the Museum, but are made available as [Open Data](https://en.wikipedia.org/wiki/Open_data) under a Creative Commons [Attribution-NonCommercial (CC BY-NC 4.0) licence](https://creativecommons.org/licenses/by-nc/4.0/). This includes the labels, descriptions, etc. but not the media (see the next section). The metadata records may be used for any purpose (including commercially), *with* attribution to the National Museum of Australia.
+
+#### Media
 The Museum does not own copyright for all digital images or media in the API. Each record contains details of the media rights or media access licence available:
 
 | Code | Rights or licence | Media usage |
@@ -21,7 +26,7 @@ The Museum does not own copyright for all digital images or media in the API. Ea
 | [`CC BY-NC-SA 4.0`](https://creativecommons.org/licenses/by-nc/4.0/) | Creative Commons non-commercial use | Media may *only* be used non-commercially, *with* attribution and any changes re-distributed under the same licence
 | [`All Rights Reserved`](http://rightsstatements.org/vocab/InC/1.0/) | All Rights Reserved | Media may *not* be used without permission of the copyright holder
 
-If no media rights or licence is specified, then the copyright is [All Rights Reserved](http://rightsstatements.org/vocab/InC/1.0/) and the media may *not* be used without permission of the copyright holder.
+If no media rights or licence is specified, then the media's copyright is [All Rights Reserved](http://rightsstatements.org/vocab/InC/1.0/) and the media may *not* be used without permission of the copyright holder.
 
 # Basic API usage
 
