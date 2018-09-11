@@ -379,10 +379,12 @@ GET http://data.nma.gov.au/object?text=bark
 |           | `physicalDescription` | Physical descriptions of collection items
 |           | `educationalSignificance` | Contextual descriptions explaining why collection items were collected
 |           | `significanceStatement` | Statements on the significance of collections and the items in them
+|           | `status_code` | HTTP status code of record; search for `410` to retrieve a list of deleted records
 | `/narrative`  | `text` | All textual content
 |               | `title` | Narrative labels
 |               | `description` | Narrative text
 |               | `modified` | Dates that records were last modified in the museum catalogue
+|               | `status_code` | HTTP status code of record; search for `410` to retrieve a list of deleted records
 | `/party`  | `text` | All textual content
 |           | `name` | Names of people or organisations
 |           | `gender` | Person's gender
