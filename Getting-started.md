@@ -3,11 +3,6 @@
 The National Museum of Australia's Collection API gives access to over 80,000 object records in the
 Museum's collection including 20,000 images that are either in the Public Domain or available for use under a Creative Commons licence. Most of these objects can also be viewed on [Collection Explorer](http://collectionsearch.nma.gov.au/).
 
-
-### Beta release
-
-This API is in active development for a public release in 2018.  We'd love you to try it out, but please note that it may change without notice during the current Beta release (see Known Issues below).
-
 ### Warning
 The API contains names and images of deceased Aboriginal and Torres Strait Islander people. Some older records contain images and terms that are now considered inappropriate and do not reflect the views of the National Museum.
 
