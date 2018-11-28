@@ -112,11 +112,15 @@ The `datestamp` field records the date on which the API record last changed. Har
 
 `datestamp=2018-08-13`
 
-To retrieve records which had changed between a pair of dates, a harvester should format the two dates by inserting `+TO+` between them, and enclosing the pair in square brackets, e.g. to retrieve records updated from the 13th of August 2018 until the year 2999, a harvester could use this query: `datestamp=[2018-08-13%20TO%202999]`
+To retrieve records which had changed between a pair of dates, a harvester should format the two dates by inserting `+TO+` (or equivalently `%20TO%20`; NB both `+` and `%20` are used in a URL to represent a space) between them, and enclosing the pair in square brackets, e.g. to retrieve records updated from the 13th of August 2018 until the year 2999, a harvester could use this query: `datestamp=[2018-08-13%20TO%202999]`
 
 e.g.
 
 https://data.nma.gov.au/object?text=*&datestamp=[2018-08-13%20TO%202999]
+
+or 
+
+https://data.nma.gov.au/object?text=*&datestamp=[2018-08-13+TO+2999]
 
 ## Deleted records
 
