@@ -2,7 +2,7 @@ The Collection API allows users to "harvest" data in bulk, by making repeated qu
 
 The API also provides a feature to allow users to efficiently maintain a local cache of the data that interest them over time, without having to harvest all that data again and again, by retrieving only changes to the data.
 
-## Querying
+## Specify a set of records to harvest
 
 To harvest records, you must specify some search criteria. If you wish to harvest _all_ records, you should use the `text` query parameter with a value of "`*`"; this will return any record which contains any text at all (i.e. all records). e.g. to harvest all objects, use the URL:
 
@@ -108,13 +108,17 @@ https://data.nma.gov.au/object?text=bark&offset=2400
 
 ## Incremental harvesting
 
-The `datestamp` field records the date on which the API record last changed. Harvester applications using the API to maintain an cache of the data can use the `datestamp` field to request data which has been updated since the previous time the harvest was run. To request data which changed on a specific day, specify the day as the value of the `datestamp parameter, like so:
+The `datestamp` field records the date on which the API record last changed. Harvester applications using the API to maintain an cache of the data can use the `datestamp` field to request data which has been updated since the previous time the harvest was run. To request data which changed on a specific day, specify the day as the value of the `datestamp1 parameter, like so:
+
 `datestamp=2018-08-13`
-To retrieve data which had changed between a pair of dates, a harvester should format the two dates by inserting `+TO+` between them, and enclosing the pair in square brackets, e.g. to retrieve records updated from the 13th of August 2018 until the year 2999, a harvester could use this query: `datestamp=[2018-08-13%20TO%202999]`
+
+To retrieve records which had changed between a pair of dates, a harvester should format the two dates by inserting `+TO+` between them, and enclosing the pair in square brackets, e.g. to retrieve records updated from the 13th of August 2018 until the year 2999, a harvester could use this query: `datestamp=[2018-08-13%20TO%202999]`
+
+e.g.
 
 https://data.nma.gov.au/object?text=*&datestamp=[2018-08-13%20TO%202999]
 
-### deleted records
+## Deleted records
 
 On very rare occasions, records may be deleted from the Collection API. e.g.
 
