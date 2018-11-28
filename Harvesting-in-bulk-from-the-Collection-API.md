@@ -14,11 +14,11 @@ Different base URLs can be used to harvest not just `object` records, but also `
 
 ## Pagination
 
-For performance reasons, the API does not always immediately return all the records which match a query. Instead, the matching records are divided into "pages", and the initial query returns only the page of matching records. To retrieve the second and subsequent pages, it's necessary to make more API calls. 
+For performance reasons, the API does not always immediately return all the records which match a query. Instead, the matching records are divided into "pages" containing a certain number of records, and the initial query returns only the first such page of matching records. To retrieve the second and subsequent pages, it's necessary to make more API calls. 
 
 ### Page size
 
-By default the number of records returned in a single page is 50, but it can be increased (up to a maximum of 100) by using the `limit` parameter. e.g.
+By default, the number of records returned in a single page is 50, but it can be increased (up to a maximum of 100) by using the `limit` parameter. e.g.
 
 `/object?text=*&limit=100`
 
@@ -48,7 +48,7 @@ To retrieve the second page, you would issue an HTTP request using that URL:
 
 https://data.nma.gov.au/object?text=bark&offset=50
 
-Repeat the process until the API response does not include a "next" link:
+To complete the harvest, repeat this process until you receive an API response which does not include a "next" link:
 
 https://data.nma.gov.au/object?text=bark&offset=2400
 
