@@ -26,11 +26,21 @@ For a harvester, it usually makes sense to increase the page size to the maximum
 
 ### Retrieving subsequent pages
 
-To harvest all objects containing the word "bark", you would first issue the following API request:
+To retrieve a sequence of pages, you would first issue an API request for the records which you wish to harvest, e.g.
 
 https://data.nma.gov.au/object?text=bark
 
-The result would be a JSON document containing an array of data (shown below as "`...`", for clarity). If there are more pages of data, the response will include a "links" object containing a "next" string whose value is a relative URL to request the next page of data.
+The result would be a JSON document in one of the two data formats which the API offers; a "simple" JSON conforming to the JSON-API specification, or a "Linked Data" JSON-LD format. You may select a format in one of two ways;
+1. Add a `format` parameter to the query URL, with the value `simple` or `json-ld`.
+1. Specify an HTTP `Accept` header of either `application/vnd.api+json` or `application/json`, for the "simple" JSON format, or `application/ld+json` for the JSON-LD format.
+
+If using the "simple" JSON format, the response will contain a `data` array containing the actual records (the contents of the array are replaced below with "`...`", for clarity). If there are more pages of data, the response will include a "links" object containing a "next" string whose value is a relative URL to request the next page of data.
+
+This query URL asks for all objects which contain the word `bark`:
+
+`https://data.nma.gov.au/object?text=bark`
+
+The JSON-LD response to this query would be:
 
 ```json
 {
@@ -44,11 +54,48 @@ The result would be a JSON document containing an array of data (shown below as 
 }
 ```
 
-To retrieve the second page, you would issue an HTTP request using that URL:
+To retrieve the second page, you would issue an HTTP request using the `next` URL:
 
 https://data.nma.gov.au/object?text=bark&offset=50
 
-To complete the harvest, repeat this process until you receive an API response which does not include a "next" link:
+To complete the harvest, repeat this process until you receive an API response which does not include a `next` link:
+
+https://data.nma.gov.au/object?text=bark&offset=2400
+
+```json
+{
+  "context": "/context.json",
+  "id": "object?text=bark",
+  "type": "Aggregation",
+  "entities": 2410,
+  "aggregates": [ ... ]
+}
+```
+
+If using the JSON-LD format, the response will contain an `aggregates` array containing the actual records (the contents of the array are replaced below with "`...`", for clarity). If there are more pages of data, the response will include a "next" string whose value is a relative URL to request the next page of data.
+
+This query URL asks for all objects which contain the word `bark`:
+
+`https://data.nma.gov.au/object?text=bark`
+
+The JSON-LD response to this query would be:
+
+```json
+{
+  "context": "/context.json",
+  "id": "object?text=bark",
+  "type": "Aggregation",
+  "next": "object?text=bark&offset=2350",
+  "entities": 2410,
+  "aggregates": [ ... ]
+}
+```
+
+To retrieve the second page, you would issue an HTTP request using the `next` URL:
+
+https://data.nma.gov.au/object?text=bark&offset=50
+
+To complete the harvest, repeat this process until you receive an API response which does not include a `next` link:
 
 https://data.nma.gov.au/object?text=bark&offset=2400
 
