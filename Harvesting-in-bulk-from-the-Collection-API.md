@@ -4,7 +4,52 @@ The API also provides a feature to allow users to efficiently maintain a local c
 
 ## Pagination
 
-TODO
+For performance reasons, the API does not always immediately return all the records which match a query. Instead, the matching records are divided into "pages", and the initial query returns only the page of matching records. To retrieve the second and subsequent pages, it's necessary to make more API calls. 
+
+### Page size
+
+By default the number of records returned in a single page is 50, but it can be increased (up to a maximum of 100) by using the `limit` parameter. e.g.
+
+`/object?text=*&limit=100`
+
+For a harvester, it usually makes sense to increase the page size to the maximum.
+
+### Retrieving subsequent pages
+
+To harvest all objects containing the word "bark", you would first issue the following API request:
+
+https://data.nma.gov.au/object?text=bark
+
+The result would be a JSON document containing an array of data (shown below as "`...`", for clarity). If there are more pages of data, the response will include a "links" object containing a "next" string whose value is a relative URL to request the next page of data.
+
+```json
+{
+  "data": [ ... ],
+  "meta": {
+    "results": 2410
+  },
+  "links": {
+    "next": "object?text=bark&offset=50"
+  }
+}
+```
+
+To retrieve the second page, you would issue an HTTP request using that URL:
+
+https://data.nma.gov.au/object?text=bark&offset=50
+
+Repeat the process until the API response does not include a "next" link:
+
+https://data.nma.gov.au/object?text=bark&offset=2400
+
+```json
+{
+  "data": [ ... ],
+  "meta": {
+    "results": 2410
+  }
+}
+```
 
 ## Incremental harvesting
 
