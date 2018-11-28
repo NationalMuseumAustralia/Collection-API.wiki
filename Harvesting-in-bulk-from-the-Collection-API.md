@@ -62,15 +62,14 @@ https://data.nma.gov.au/object?text=bark&offset=2400
 
 ```json
 {
-  "context": "/context.json",
-  "id": "object?text=bark",
-  "type": "Aggregation",
-  "entities": 2410,
-  "aggregates": [ ... ]
+  "data": [ ... ],
+  "meta": {
+    "results": 2410
+  }
 }
 ```
 
-If using the JSON-LD format, the response will contain an `aggregates` array containing the actual records (the contents of the array are replaced below with "`...`", for clarity). If there are more pages of data, the response will include a "next" string whose value is a relative URL to request the next page of data.
+When using the JSON-LD format, the response will contain an `aggregates` array containing the actual records (the contents of the array are replaced below with "`...`", for clarity). If there are more pages of data, the response will include a "next" string whose value is a relative URL to request the next page of data.
 
 This query URL asks for all objects which contain the word `bark`:
 
@@ -83,7 +82,7 @@ The JSON-LD response to this query would be:
   "context": "/context.json",
   "id": "object?text=bark",
   "type": "Aggregation",
-  "next": "object?text=bark&offset=2350",
+  "next": "object?text=bark&offset=50",
   "entities": 2410,
   "aggregates": [ ... ]
 }
