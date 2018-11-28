@@ -108,8 +108,137 @@ https://data.nma.gov.au/object?text=bark&offset=2400
 
 ## Incremental harvesting
 
-The `datestamp` field records the date on which the API record last changed. NB this is different to the modified field, which records the date at which a specific internal database record was changed. A record in the API may have a number of data sources, and it will be updated when any of those source records change. For instance an object record in the API may change when the internal object record has changed, or when one of the images of the object has changed, or when one of the people related to the object has changed. Generally harvester applications using the API to maintain an cache of the data should use the datestamp field to request data. To request data which changed on a specific day, specify the day as the value of the datestamp parameter, like so datestamp=2018-08-13, or to retrieve data which had changed between a pair of dates, the harvester can format the two dates by inserting +TO+ between them, and enclosing the pair in square brackets, e.g. to retrieve data which was updated from the 13th of August 2018 until the year 2999, a harvester could use this query: datestamp=[2018-08-13%20TO%202999]
+The `datestamp` field records the date on which the API record last changed. Harvester applications using the API to maintain an cache of the data can use the `datestamp` field to request data which has been updated since the previous time the harvest was run. To request data which changed on a specific day, specify the day as the value of the `datestamp parameter, like so:
+`datestamp=2018-08-13`
+To retrieve data which had changed between a pair of dates, a harvester should format the two dates by inserting `+TO+` between them, and enclosing the pair in square brackets, e.g. to retrieve records updated from the 13th of August 2018 until the year 2999, a harvester could use this query: `datestamp=[2018-08-13%20TO%202999]`
+
+https://data.nma.gov.au/object?text=*&datestamp=[2018-08-13%20TO%202999]
 
 ### deleted records
 
-TODO
+On very rare occasions, records may be deleted from the Collection API. e.g.
+
+https://data.nma.gov.au/object/47157#
+
+Making an HTTP request using the identifier of a deleted record will yield a response with an HTTP status code of `410` ("Gone"). 
+
+These deleted records are also included in the results using the search API, in a query such as:
+
+https://data.nma.gov.au/object?text=*
+
+It's also possible to harvest a list of _only_ deleted records, by specifying the `status_code` search field in the query URL, with a value of `410`. e.g.
+
+https://data.nma.gov.au/object?status_code=410
+
+In the "simple" JSON format, the deletion list will look like:
+
+```json
+{
+  "data": [
+    {
+      "id": "47157",
+      "type": "object",
+      "_meta": {
+        "modified": "2018-09-03",
+        "statusCode": "410",
+        "reason": "Gone"
+      }
+    },
+    {
+      "id": "230014",
+      "type": "object",
+      "_meta": {
+        "modified": "2018-09-03",
+        "statusCode": "410",
+        "reason": "Gone"
+      }
+    }
+  ],
+  "meta": {
+    "results": 2
+  }
+}
+```
+
+In JSON-LD format, the same list would look like this:
+
+```json
+{
+  "context": "/context.json",
+  "id": "object?status_code=410",
+  "type": "Aggregation",
+  "entities": 2,
+  "aggregates": [
+    {
+      "@context": "/context.json",
+      "id": "http://data.nma.gov.au/object/47157#",
+      "type": "PhysicalObject",
+      "identified_by": {
+        "id": "http://data.nma.gov.au/object/47157#repositorynumber",
+        "type": "Identifier",
+        "classified_as": {
+          "id": "http://vocab.getty.edu/aat/300404621",
+          "type": "Type",
+          "label": "repository number"
+        },
+        "value": "47157"
+      },
+      "documented_in": {
+        "id": "http://data.nma.gov.au/object/47157",
+        "type": "http://www.cidoc-crm.org/cidoc-crm/E31_Document",
+        "modified": "2018-09-03",
+        "subject_to": {
+          "id": "http://data.nma.gov.au/term/metadata-rights",
+          "type": "Right",
+          "component": {
+            "id": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "type": "Right",
+            "label": "CC BY-NC"
+          },
+          "label": "Copyright National Museum of Australia / CC BY-NC"
+        },
+        "response": {
+          "type": "Response",
+          "reason_phrase": "Gone",
+          "status_code_value": "410"
+        }
+      }
+    },
+    {
+      "@context": "/context.json",
+      "id": "http://data.nma.gov.au/object/230014#",
+      "type": "PhysicalObject",
+      "identified_by": {
+        "id": "http://data.nma.gov.au/object/230014#repositorynumber",
+        "type": "Identifier",
+        "classified_as": {
+          "id": "http://vocab.getty.edu/aat/300404621",
+          "type": "Type",
+          "label": "repository number"
+        },
+        "value": "230014"
+      },
+      "documented_in": {
+        "id": "http://data.nma.gov.au/object/230014",
+        "type": "http://www.cidoc-crm.org/cidoc-crm/E31_Document",
+        "modified": "2018-09-03",
+        "subject_to": {
+          "id": "http://data.nma.gov.au/term/metadata-rights",
+          "type": "Right",
+          "component": {
+            "id": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "type": "Right",
+            "label": "CC BY-NC"
+          },
+          "label": "Copyright National Museum of Australia / CC BY-NC"
+        },
+        "response": {
+          "type": "Response",
+          "reason_phrase": "Gone",
+          "status_code_value": "410"
+        }
+      }
+    }
+  ]
+}
+```
