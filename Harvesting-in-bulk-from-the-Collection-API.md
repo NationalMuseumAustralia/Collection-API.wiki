@@ -30,11 +30,9 @@ To retrieve a sequence of pages, you would first issue an API request for the re
 
 https://data.nma.gov.au/object?text=bark
 
-The result would be a JSON document in one of the two data formats which the API offers; a "simple" JSON conforming to the JSON-API specification, or a "Linked Data" JSON-LD format. You may select a format in one of two ways;
-1. Add a `format` parameter to the query URL, with the value `simple` or `json-ld`.
-1. Specify an HTTP `Accept` header of either `application/vnd.api+json` or `application/json`, for the "simple" JSON format, or `application/ld+json` for the JSON-LD format.
+The result would be a JSON document in one of the two data formats which the API offers; a "simple" JSON conforming to the JSON-API specification, or a "Linked Data" JSON-LD format. The preferred way to specify a format is to send an  HTTP `Accept` header of either `application/vnd.api+json` or `application/json`, for the "simple" JSON format, or `application/ld+json` for the JSON-LD format. Alternatively, a `format` parameter can be appended to the query URL, with the value `simple` or `json-ld`.
 
-If using the "simple" JSON format, the response will contain a `data` array containing the actual records (the contents of the array are replaced below with "`...`", for clarity). If there are more pages of data, the response will include a "links" object containing a "next" string whose value is a relative URL to request the next page of data.
+When the "simple" JSON format is used, the response will contain a `data` array containing the actual records (the contents of the array are replaced below with "`...`", for clarity). If there are more pages of data, the response will include a "links" object containing a "next" string whose value is a relative URL to request the next page of data.
 
 This query URL asks for all objects which contain the word `bark`:
 
@@ -101,10 +99,11 @@ https://data.nma.gov.au/object?text=bark&offset=2400
 
 ```json
 {
-  "data": [ ... ],
-  "meta": {
-    "results": 2410
-  }
+  "context": "/context.json",
+  "id": "object?text=bark",
+  "type": "Aggregation",
+  "entities": 2410,
+  "aggregates": { ... }
 }
 ```
 
