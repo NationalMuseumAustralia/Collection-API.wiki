@@ -2,6 +2,16 @@ The Collection API allows users to "harvest" data in bulk, by making repeated qu
 
 The API also provides a feature to allow users to efficiently maintain a local cache of the data that interest them over time, without having to harvest all that data again and again, by retrieving only changes to the data.
 
+## Querying
+
+To harvest records, you must specify some search criteria. If you wish to harvest _all_ records, you should use the `text` query parameter with a value of "`*`"; this will return any record which contains any text at all (i.e. all records). e.g. to harvest all objects, use the URL:
+
+`/object?text=*`
+
+Different base URLs can be used to harvest not just `object` records, but also `place`, `party`, `collection` and `narrative` records. e.g. to harvest all place records, use the URL:
+
+`/place?text=*`
+
 ## Pagination
 
 For performance reasons, the API does not always immediately return all the records which match a query. Instead, the matching records are divided into "pages", and the initial query returns only the page of matching records. To retrieve the second and subsequent pages, it's necessary to make more API calls. 
