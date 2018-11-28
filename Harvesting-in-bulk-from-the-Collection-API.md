@@ -108,7 +108,7 @@ https://data.nma.gov.au/object?text=bark&offset=2400
 
 ## Incremental harvesting
 
-The `datestamp` field records the date on which the API record last changed. Harvester applications using the API to maintain an cache of the data can use the `datestamp` field to request data which has been updated since the previous time the harvest was run. To request data which changed on a specific day, specify the day as the value of the `datestamp1 parameter, like so:
+The `datestamp` field records the date on which the API record last changed. Harvester applications using the API to maintain an cache of the data can use the `datestamp` field to request data which has been updated since the previous time the harvest was run. To request data which changed on a specific day, specify the day as the value of the `datestamp` parameter, like so:
 
 `datestamp=2018-08-13`
 
