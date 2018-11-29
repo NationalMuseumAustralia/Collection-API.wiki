@@ -132,7 +132,7 @@ Making an HTTP request using the identifier of a deleted record will yield a res
 
 These deleted records are also included in the results using the search API, in a query such as:
 
-https://data.nma.gov.au/object?text=*
+[https://data.nma.gov.au/object?text=*](https://data.nma.gov.au/object?text=*)
 
 It's also possible to harvest a list of _only_ deleted records, by specifying the `status_code` search field in the query URL, with a value of `410`. e.g.
 
