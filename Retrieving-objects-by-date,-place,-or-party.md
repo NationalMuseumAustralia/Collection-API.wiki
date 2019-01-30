@@ -40,4 +40,10 @@ Objects are also indexed by the dates of associated events; particularly the eve
 
 The date of such events is encoded in the field `temporal_date`, as a *range* of dates which may cover a single day, or may cover a year or more, depending on the type of event and how precisely the details of the event are known to the Museum. Typically you would be interested in a particular date, and you would search for objects where your date fell within the objects' date ranges.
 
-TODO complete date searching, with examples
+To search for objects relating to the year 1769, you can search the `temporal_date` field for the value `1769`:
+
+https://data.nma.gov.au/object?temporal_date=1769
+
+Note that the results of this query will include records which are missing a start date and whose end date falls after 1769 (i.e. objects which have a date range such as `- 1919`. To include only objects which have both start and end dates, you can use a query like this:
+
+https://data.nma.gov.au/object?temporal_date=1769
