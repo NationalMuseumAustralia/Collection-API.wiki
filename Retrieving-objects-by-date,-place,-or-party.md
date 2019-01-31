@@ -1,4 +1,4 @@
-It is possible to search for objects in the Museum which are related to particular places, people, organisations, or dates. 
+It is possible to search for objects in the Museum which are related to particular places, people, organisations, or dates. Note, however, that these places, people, and dates may relate to the collection objects in different ways; they may be the places where the object was created or was found or used; they may be the people who created them or commissioned their creation; they may be the dates they were created or the dates they were put on display or the dates of events which the objects commemorate. T
 
 # Search by creator 
 
