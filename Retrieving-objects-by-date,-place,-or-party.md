@@ -1,4 +1,6 @@
-It is possible to search for objects in the Museum which are related to particular places, people, organisations, or dates. Note, however, that these places, people, and dates may relate to the collection objects in different ways; they may be the places where the object was created or was found or used; they may be the people who created them or commissioned their creation; they may be the dates they were created or the dates they were put on display or the dates of events which the objects commemorate. T
+It is possible to search for objects in the Museum which are related to particular places, people, organisations, or dates. 
+
+Note, however, that these places, people, and dates may relate to the collection objects in different ways; they may be the places where the object was created or was found or used; they may be the people who created them or commissioned their creation; they may be the dates they were created or the dates they were put on display or the dates of events which the objects commemorate. Although the data you can retrieve using the API does distinguish these different cases, the search fields provided in the API do not. This means that e.g. if you wish to find only objects which were *created* on a particular year, you will need to search for objects related to that year, and then filter the resulting list yourself by selecting only the records for which the date is a *creation* date rather than some other kind of date. 
 
 # Search by creator 
 
