@@ -10,3 +10,7 @@ This field may have various different values, but the EMu data export script onl
 
 The `filter.xsl` step excludes object records from the public API unless they have a status of `Public`, `Public Restricted`, or `Removed`. The filter also excludes references which narrative records make to objects, unless the referenced object has the status `Public` or `Public Restricted`.
 
+# Images
+
+The Piction image records include the URLs of various different sizes of image. The size labelled `original_2` is excluded from the public API.
+
