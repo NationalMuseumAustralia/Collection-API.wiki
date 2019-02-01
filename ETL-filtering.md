@@ -30,4 +30,6 @@ The `InwardLoan` flag is discarded. Later in the ETL pipeline, this `InwardLoan`
 
 The precise locations (`LocCurrentLocationRef`) of objects are all removed from the `public` dataset. 
 
+# Published Narratives
 
+Narratives are removed unless they have an "Intended AUdience" field (`DesIntendedAudience_tab/DesIntendedAudience`) with the value 'Collection Explorer publish'.
