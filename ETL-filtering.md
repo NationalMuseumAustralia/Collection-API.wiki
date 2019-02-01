@@ -16,7 +16,11 @@ The Piction image records include the URLs of various different sizes of image. 
 
 The "banner" images of narratives are excluded.
 
+# Rights
+
 Images specified in the EMu objects file are ignored if their licence (`AcsCCStatus`) is not one of the "open" licences 'Public Domain', 'Creative Commons Commercial Use', or 'Creative Commons Non-Commercial Use'.
+
+If the licence is not one of the "open" licences, then the licence information is also removed. This is to simplify processing in the final stages of the ETL pipeline, where an object which is lacking image rights will have all its images excluded, including images which were specified in the Piction data file. 
 
 # Inward Loan
 
@@ -25,4 +29,5 @@ The `InwardLoan` flag is discarded. Later in the ETL pipeline, this `InwardLoan`
 # Locations
 
 The precise locations (`LocCurrentLocationRef`) of objects are all removed from the `public` dataset. 
+
 
