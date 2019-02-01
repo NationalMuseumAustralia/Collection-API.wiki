@@ -12,5 +12,13 @@ The `filter.xsl` step excludes object records from the public API unless they ha
 
 # Images
 
-The Piction image records include the URLs of various different sizes of image. The size labelled `original_2` is excluded from the public API.
+The Piction image records include the URLs of various different sizes of image. The size labelled `original_2` is excluded from the public API. 
+
+The "banner" images of narratives are excluded.
+
+Images specified in the EMu objects file are ignored if their licence (`AcsCCStatus`) is not one of the "open" licences 'Public Domain', 'Creative Commons Commercial Use', or 'Creative Commons Non-Commercial Use'.
+
+# Locations
+
+The precise locations (`LocCurrentLocationRef`) of objects are all removed from the `public` dataset. 
 
