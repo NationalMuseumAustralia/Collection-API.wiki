@@ -18,6 +18,10 @@ The "banner" images of narratives are excluded.
 
 Images specified in the EMu objects file are ignored if their licence (`AcsCCStatus`) is not one of the "open" licences 'Public Domain', 'Creative Commons Commercial Use', or 'Creative Commons Non-Commercial Use'.
 
+# Inward Loan
+
+The `InwardLoan` flag is discarded. Later in the ETL pipeline, this `InwardLoan` flag would be processed, but because it is filtered out, here, the `InwardLoan` status currently has no effect.
+
 # Locations
 
 The precise locations (`LocCurrentLocationRef`) of objects are all removed from the `public` dataset. 
