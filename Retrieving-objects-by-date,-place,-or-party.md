@@ -28,7 +28,7 @@ As with the `creator` search field, the `contributor` field may include the role
 
 # Searching for objects by place
 
-Objects are also indexed with associated places, in the `spatial` field. This field contains the name of the associated, along with type of spatial association. To find objects associated with the Queensland locality Springsure, search the `spatial` field for "Springsure":
+Objects are also indexed with associated places, in the `spatial` field. This field contains the name of the associated place, along with type of spatial association. To find objects associated with the Queensland locality Springsure, search the `spatial` field for "Springsure":
 
 https://data.nma.gov.au/object?spatial=Springsure
 
