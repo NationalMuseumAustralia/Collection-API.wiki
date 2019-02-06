@@ -49,6 +49,4 @@ To search for objects relating to the year 1769, you can search the `temporal_da
 
 https://data.nma.gov.au/object?temporal_date=1769
 
-Note that the results of this query will include records which are missing a start date and whose end date falls after 1769 (i.e. objects which have a date range such as `- 1919`. To include only objects which have both start and end dates, you can use a query like this:
-
-https://data.nma.gov.au/object?temporal_date=1769
+Note that the results of this query will include records which are missing a start date and whose end date falls after 1769 (i.e. objects which have a date range such as `- 1919`. To exclude objects which are missing start or end dates, you will need to filter the data you have retrieved to exclude records with no `startDate` or `endDate` field within their `temporal` object.
