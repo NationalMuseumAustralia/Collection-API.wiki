@@ -354,7 +354,7 @@ GET http://data.nma.gov.au/object?text=bark
 
 | Endpoint | Field | Searches over... |
 | --- | --- | --- |
-| (all)     | `datestamp` | Date on which the API resource last changed. A resource in the API may contain data drawn from a number of internal data sources, and the `datestamp` field reflects the most recently updated one of those sources. For instance an `object` resource may change when the internal `object` record has changed, or when one of the images of the object has changed, or when one of the people related to the object has changed. NB this is different to the `modified` field, which records the date at which only the _primary_ internal database record for the API resource was changed. Generally "harvester" applications using the API to maintain a cache of API data should use the `datestamp` field to request updates. See [Harvesting in bulk from the Collection API](Harvesting-in-bulk-from-the-Collection-API) for details|
+| (all)     | `datestamp` | Date on which the API resource last changed. Generally "harvester" applications using the API to maintain a cache of API data should use the `datestamp` field to request updates. See [Harvesting in bulk from the Collection API](Harvesting-in-bulk-from-the-Collection-API) for more about using this field|
 | `/object` | `text` | All textual content
 |           | `title` | Collection item labels
 |           | `description` | All descriptions, incl. physical and significance (see below)
