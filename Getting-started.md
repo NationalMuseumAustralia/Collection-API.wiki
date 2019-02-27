@@ -386,7 +386,7 @@ GET http://data.nma.gov.au/object?text=bark
 |           | `gender` | Person's gender
 | `/place`  | `text` | All textual content
 |           | `title` | Names of locations, e.g. `Victoria, Australia`
-|           | `location` | Geo coordinates, e.g. `-12.2528,136.892`
+|           | `geo` | Geo coordinates, e.g. `-12.2528,136.892`
 
 #### Reverse-searchable fields
 
