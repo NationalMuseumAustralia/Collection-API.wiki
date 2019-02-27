@@ -405,9 +405,12 @@ GET http://data.nma.gov.au/object?creator_id=12473
 |           | `spatial_id` | place ID | Collection items produced in, or associated with, this place
 |           | `collection_id` | collection ID | Collection items in this collection
 |           | `media_id` | media ID | Collection items that this media represents
-| `/narrative`  | `aggregates_id` | object id | Narratives that this object appears in
-|               | `narrative_isPartOf_id` | narrative ID | Child narratives (that are part of this narrative)
-|               | `narrative_hasPart_id` | narrative ID | The parent narrative (that this narrative is part of)
+|               | `isPartOf_object_id` | object ID | Child objects (that are part of this object)
+|               | `hasPart_object_id` | object ID | The parent object (that this object is part of)
+| `/narrative`  | `aggregates_object_id` | object id | Narratives that this object appears in
+|               | `isAggregatedBy_narrative_id` | narrative ID | Objects that are mentioned in the narrative
+|               | `isPartOf_narrative_id` | narrative ID | Child narratives (that are part of this narrative)
+|               | `hasPart_narrative_id` | narrative ID | The parent narrative (that this narrative is part of)
 
 ### Results count
 
