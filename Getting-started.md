@@ -366,10 +366,14 @@ GET http://data.nma.gov.au/object?text=bark
 |           | `collection` | Collection names, e.g. `Winifred Hilliard collection no. 3`
 |           | `collection_id` | Collection identifier, e.g. `5244`
 |           | `acknowledgement` | e.g. `Donated through the Australian Government's Cultural Gifts Program by Wayne and Vicki McGeoch`
-|           | `location` | Location where the object is displayed in the Museum e.g. `Landmarks: People and Places across Australia gallery`; use `location=*` to find only objects which are on display at all.
+|           | `location` | Location where the object is displayed in the Museum e.g. `Landmarks: People and Places across Australia gallery`; use `location=*` to find all objects which are currently on display.
+|           | `source` | Objects which are on loan from another institution will contain `Inward loan`; otherwise this field is blank.
 |           | `medium` | Materials collection items are made of, e.g. `wood`
+|           | `unitText` | The unit of measurement of the object's dimensions, e.g. `mm`, `cm`
+|           | `unitTextWeight` | The unit of measurement of the object's weight, e.g. `g`, `kg`
 |           | `rights` | Rights or licences for re-use of images/media, e.g. `CC BY-NC-SA 4.0`
 |           | `identifier` | Accession numbers, e.g. `1984.0010.0721`
+|           | `seeAlso` | URL | Objects which are related to the web page identified by the URL (NB you will need to URL-encode the page URL to use it as the value of the `seeAlso` parameter, e.g. https://data.nma.gov.au/object?seeAlso=http%3A%2F%2Fwww.nma.gov.au%2Fexhibitions%2Fexpedition_photographs_h_basedow_1903_1928%2F
 |           | `media` | IRIs of attached media (search `*` to discover items with media attached)
 |           | `modified` | Dates when records were last modified in the museum catalogue
 |           | `issued` | Dates when records were released on to the Museum's Collection Explorer website
@@ -407,10 +411,12 @@ GET http://data.nma.gov.au/object?creator_id=12473
 |           | `media_id` | media ID | Collection items that this media represents
 |               | `isPartOf_object_id` | object ID | Child objects (that are part of this object)
 |               | `hasPart_object_id` | object ID | The parent object (that this object is part of)
+|               | `related_object_id` | object ID | Objects related to this object (NB the exact nature of the relationship is not specified; it means no more than "see also")
 | `/narrative`  | `aggregates_object_id` | object id | Narratives that this object appears in
 |               | `isAggregatedBy_narrative_id` | narrative ID | Objects that are mentioned in the narrative
 |               | `isPartOf_narrative_id` | narrative ID | Child narratives (that are part of this narrative)
 |               | `hasPart_narrative_id` | narrative ID | The parent narrative (that this narrative is part of)
+| `/media`  | `media_object_id` | object id | Media (i.e. images) that depict this object
 
 ### Results count
 
@@ -442,6 +448,8 @@ Result-Count: 2091
 Link: <object?text=bark&offset=50&limit=10>; rel=next
 ```
 
+See [Harvesting in bulk from the Collection API](Harvesting-in-bulk-from-the-Collection-API) for more about retrieving multiple pages of data.
+
 ### Sorting
 
 Search query results are presented in relevance order (the closest matches appear first).
@@ -471,21 +479,10 @@ Note: If a record is missing a value for the field you choose to sort on, then i
 
 #### Missing metadata
 
-We are in the process of releasing records to the API. The Beta release currently has 30,000 of the 80,000 object records in the museum catalogue. This means narratives may contain links to objects that do not appear in the API yet (so will return an HTTP 404 Not Found error).
-
 | Entity | Missing fields | Unsearchable | 
 | ------ | ------------ | -------------- |
 | Object | Simple format: gallery location, media mime type, media dimensions | Gallery location, media details | 
 | Place  | Linked Art & Simple formats: individual fields for each ancestor place | - |
 
 #### Object metadata fields currently not included
-* Parent/child relationship
-* Related object
-* Web project code
-* Web link and note
 * Access restriction reason
-* Feature item flag
-* Acknowledgement flag
-* Inward loan flag
-* Free to read flag
-* NB: Piction image resolution is not available
