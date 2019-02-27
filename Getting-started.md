@@ -365,6 +365,7 @@ GET http://data.nma.gov.au/object?text=bark
 |           | `spatial` | Places associated with collection items, incl. their relationship, e.g. `Place of race`
 |           | `collection` | Collection names, e.g. `Winifred Hilliard collection no. 3`
 |           | `collection_id` | Collection identifier, e.g. `5244`
+|           | `acknowledgement` | e.g. `Donated through the Australian Government's Cultural Gifts Program by Wayne and Vicki McGeoch`
 |           | `location` | Location where the object is displayed in the Museum e.g. `Landmarks: People and Places across Australia gallery`; use `location=*` to find only objects which are on display at all.
 |           | `medium` | Materials collection items are made of, e.g. `wood`
 |           | `rights` | Rights or licences for re-use of images/media, e.g. `CC BY-NC-SA 4.0`
