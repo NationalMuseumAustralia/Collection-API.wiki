@@ -372,7 +372,7 @@ GET http://data.nma.gov.au/object?text=bark
 |           | `unitTextWeight` | The unit of measurement of the object's weight, e.g. `g`, `kg`
 |           | `rights` | Rights or licences for re-use of images/media e.g. `CC BY-NC-SA 4.0`
 |           | `identifier` | Accession numbers, e.g. `1984.0010.0721`
-|           | `seeAlso` | URL of a web page which objects are known to be related to (NB you will need to URL-encode the page URL to use it as the value of the `seeAlso` parameter, e.g. [http://www.nma.gov.au/​exhibitions/​expedition_photographs_h_basedow_1903_1928/](https://data.nma.gov.au/object?seeAlso=http%3A%2F%2Fwww.nma.gov.au%2Fexhibitions%2Fexpedition_photographs_h_basedow_1903_1928%2F)
+|           | `seeAlso` | URL of a web page which objects are known to be related to. NB you will need to URL-encode the page URL to use it as the value of the `seeAlso` parameter, e.g. [http://www.nma.gov.au/​exhibitions/​expedition_photographs_h_basedow_1903_1928/](https://data.nma.gov.au/object?seeAlso=http%3A%2F%2Fwww.nma.gov.au%2Fexhibitions%2Fexpedition_photographs_h_basedow_1903_1928%2F)
 |           | `media` | IRIs of attached media (search `*` to discover items with media attached)
 |           | `modified` | Dates when records were last modified in the museum catalogue
 |           | `issued` | Dates when records were released on to the Museum's Collection Explorer website
