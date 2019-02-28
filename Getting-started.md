@@ -354,14 +354,13 @@ GET http://data.nma.gov.au/object?text=bark
 
 | Endpoint | Field | Searches over... |
 | --- | --- | --- |
-| (all)     | `datestamp` | Date on which the API resource last changed. Generally "harvester" applications using the API to maintain a cache of API data should use the `datestamp` field to request updates. See [Harvesting in bulk from the Collection API](Harvesting-in-bulk-from-the-Collection-API) for more about using this field|
 | `/object` | `text` | All textual content
 |           | `title` | Collection item labels
 |           | `description` | All descriptions, incl. physical and significance (see below)
 |           | `additionalType` | Collection item types, e.g. `rug`, `toy`
 |           | `creator` | Names of people or organisations who helped produce collection items, incl. their role, e.g. `Designer`
 |           | `contributor` | Associated people or organisations, incl. their relationship, e.g. `Collector`
-|           | `temporal` | Dates associated with collection items, incl. their relationship, e.g. `Date of race`
+|           | `temporal` | Dates associated with collection items, along with a textual label for the association, e.g. `Date of race`, [`1768 1771 voyage`](https://data.nma.gov.au/object?temporal=1768+1771+voyage)
 |           | `spatial` | Places associated with collection items, incl. their relationship, e.g. `Place of race`
 |           | `collection` | Collection names, e.g. `Winifred Hilliard collection no. 3`
 |           | `collection_id` | Collection identifier, e.g. `5244`
@@ -371,7 +370,7 @@ GET http://data.nma.gov.au/object?text=bark
 |           | `medium` | Materials collection items are made of, e.g. `wood`
 |           | `unitText` | The unit of measurement of the object's dimensions, e.g. `mm`, `cm`
 |           | `unitTextWeight` | The unit of measurement of the object's weight, e.g. `g`, `kg`
-|           | `rights` | Rights or licences for re-use of images/media, e.g. `CC BY-NC-SA 4.0`
+|           | `rights` | Rights or licences for re-use of images/media e.g. `CC BY-NC-SA 4.0`
 |           | `identifier` | Accession numbers, e.g. `1984.0010.0721`
 |           | `seeAlso` | URL | Objects which are related to the web page identified by the URL (NB you will need to URL-encode the page URL to use it as the value of the `seeAlso` parameter, e.g. https://data.nma.gov.au/object?seeAlso=http%3A%2F%2Fwww.nma.gov.au%2Fexhibitions%2Fexpedition_photographs_h_basedow_1903_1928%2F
 |           | `media` | IRIs of attached media (search `*` to discover items with media attached)
@@ -393,6 +392,23 @@ GET http://data.nma.gov.au/object?text=bark
 | `/place`  | `text` | All textual content
 |           | `title` | Names of locations, e.g. `Victoria, Australia`
 |           | `geo` | Geo coordinates, e.g. `-12.2528,136.892`
+
+#### Date fields
+
+In addition to the free text fields listed above, there are some fields which can be searched _as dates_, including by specifying a date range. 
+
+Date search fields can be specified in the form YYYY-MM-DD`. Valid queries can specify just the year, or just the year and month, or a year, month and day. e.g.
+
+* `datestamp=2018-08-13`
+* `temporal_date=1950`
+
+Date search fields can also be specified as _ranges_. To retrieve resources belonging to a range of dates, format the start and end dates by inserting +TO+ (or equivalently %20TO%20; NB both + and %20 are used in a URL to represent a space) between them, and enclosing the pair in square brackets, e.g. to retrieve records updated from the 13th of August 2018 until the year 2999, use this query: `datestamp=[2018-08-13%20TO%202999]`
+
+| (all)     | `datestamp` | Date on which the API resource last changed. Generally "harvester" applications using the API to maintain a cache of API data should use the `datestamp` field to request updates. See [Harvesting in bulk from the Collection API](Harvesting-in-bulk-from-the-Collection-API) for more about using this field|
+|                   | `issued_date` | The date of first publication of the information resource in the web API
+|                   | `modified_date` | The date at which the web API resource's _primary_ data source was last updated. 
+| `/object` | `temporal_date` | The date of an event in the life of an object; it may be the date the object was created, or acquired, or exhibited, or any other kind of date. 
+
 
 #### Reverse-searchable fields
 
@@ -475,14 +491,3 @@ Note: If a record is missing a value for the field you choose to sort on, then i
 | `/collection` | \[none\] | Query relevance (default)
 |               | `title_sort` | Collection names
 
-# Beta release known issues
-
-#### Missing metadata
-
-| Entity | Missing fields | Unsearchable | 
-| ------ | ------------ | -------------- |
-| Object | Simple format: gallery location, media mime type, media dimensions | Gallery location, media details | 
-| Place  | Linked Art & Simple formats: individual fields for each ancestor place | - |
-
-#### Object metadata fields currently not included
-* Access restriction reason
