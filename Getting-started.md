@@ -397,18 +397,36 @@ GET http://data.nma.gov.au/object?text=bark
 
 In addition to the free text fields listed above, there are some fields which can be searched _as dates_, including by specifying a date range. 
 
-Date search fields can be specified in the form YYYY-MM-DD`. Valid queries can specify just the year, or just the year and month, or a year, month and day. e.g.
+Date search fields can be specified in the form `YYYY-MM-DD`. Valid queries can specify just the year, or just the year and month, or a year, month and day. e.g.
 
 * `datestamp=2018-08-13`
 * `temporal_date=1950`
 
-Date search fields can also be specified as _ranges_. To retrieve resources belonging to a range of dates, format the start and end dates by inserting +TO+ (or equivalently %20TO%20; NB both + and %20 are used in a URL to represent a space) between them, and enclosing the pair in square brackets, e.g. to retrieve records updated from the 13th of August 2018 until the year 2999, use this query: `datestamp=[2018-08-13%20TO%202999]`
+Date search fields can also be specified as _ranges_. To retrieve resources belonging to a range of dates, format the start and end dates by inserting `+TO+` (or equivalently `%20TO%20`; NB both `+` and `%20` are used in a URL to represent a space) between them, and enclosing the pair in square brackets, e.g. to retrieve records updated from the 13th of August 2018 until the year 2999, use this query: `datestamp=[2018-08-13%20TO%202999]`
 
+| Endpoint  | Field | Meaning |
+| --- | --- | --- |
 | (all)     | `datestamp` | Date on which the API resource last changed. Generally "harvester" applications using the API to maintain a cache of API data should use the `datestamp` field to request updates. See [Harvesting in bulk from the Collection API](Harvesting-in-bulk-from-the-Collection-API) for more about using this field|
 |                   | `issued_date` | The date of first publication of the information resource in the web API
 |                   | `modified_date` | The date at which the web API resource's _primary_ data source was last updated. 
 | `/object` | `temporal_date` | The date of an event in the life of an object; it may be the date the object was created, or acquired, or exhibited, or any other kind of date. 
 
+#### Measurements
+
+The following fields are used to query for objects with particular measurements. Numeric fields can be searched either for an exact value, or more usefully, for a matching _range_. Ranges are specified by giving a low and a high value separated by `+TO+`, and surrounded by square brackets. For example, to search for objects exactly 5mm high, use the query `/object?height=5&unitText=mm`. To search for objects whose height is in the range 5 to 10mm, use the query `/object?height=[5+TO+10]&unitText=mm`
+
+| Endpoint  | Field | Meaning |
+| --- | --- | --- |
+| `/object` | `unitText` | The measurement unit for width, height, length, depth, typically `mm` 
+|                   | `width` | The width of the object
+|                   | `height` | The height of the object
+|                   | `length` | The length of the object
+|                   | `depth` | The depth of the object
+|                   | `unitTextWeight` | The measurement unit for weight, typically `g`, but also `kg`, `lb`, `oz` and `tonne`
+|                   | `weight` | The weight of the object
+
+Dimensions can be combined, as in this search for very small dogs (items called `dog` which are small enough to fit inside a 100mm cube):
+<https://data.nma.gov.au/object?title=dog&length=[0+TO+100]&width=[0+TO+100]&height=[0+TO+100]&unitText=mm>
 
 #### Reverse-searchable fields
 
