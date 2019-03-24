@@ -1,17 +1,20 @@
 On this page:
 * [Basic query](#basic)
     * [Basic query syntax](#syntax)
+    * [Retrieving objects by date, place, or party](#objects)
 * [Common search strategies](#common)
     * [Objects with media/images](#media)
-    * [Works by an artist](#artist)
-* [Searchable fields](#fields)
+    * [Works by an artist/creator](#creator)
+    * [Works a person contributed to](#contributor)
+    * [Searching by place](#place)
+    * [Searching by date](#date)
+* [Searchable fields](#searchable-fields)
     * [Date fields](#date-fields)
-    * [Measurements](#measurements)
-    * [Reverse-searchable fields](#reverse)
+    * [Measurements](#measurement-fields)
+    * [Reverse-searchable fields](#reverse-fields)
 
 See also:
 * [Getting started](Getting-started)
-* [Retrieving objects by date, place, or party](Retrieving-objects-by-date,-place,-or-party)
 * [Harvesting in bulk from the Collection API](Harvesting-in-bulk-from-the-Collection-API)
 
 <a id="basic"></a>
@@ -19,7 +22,7 @@ See also:
 For basic searching, specify your query terms in the `text` query string parameter.
 
 ```json
-GET http://data.nma.gov.au/object?text=bark
+GET https://data.nma.gov.au/object?text=bark
 
 [
   {
@@ -46,6 +49,8 @@ GET http://data.nma.gov.au/object?text=bark
 <a id="syntax"></a>
 ## Basic query syntax
 
+The names of the searchable fields are listed below.
+
 | Query type | Example |
 | --- | --- |
 | Keyword | `?text=bark`
@@ -56,6 +61,46 @@ GET http://data.nma.gov.au/object?text=bark
 | | `?modified=2018-04-*`
 | Field search | `?title=bark&collection="Ruth Oldfield"`
 
+<a id="objects"></a>
+## Retrieving objects by date, place, or party
+
+It is possible to search for objects in the Museum which are related to particular places, people, organisations, or dates.
+
+Note that these places, people, and dates may relate to the collection objects in different ways, including:
+* places where the object was created, or was found, or used
+* people and organisations who created them, or commissioned their creation
+* dates they were created, or dates they were put on display, or dates of events which the objects commemorate.
+
+Although the data you can retrieve using the API does distinguish these different cases, the search fields provided in the API do not always.
+
+People (and organisations) are treated differently if they created the object. The API provides a `creator` field for the people who created an object, and a separate `contributor` field for all other people related to the object in any other way.
+
+However, in the simple format, dates and places are treated _equally_, so creation dates/places are _not_ separated out, instead they are all in the `spatial` place field or `temporal` date field, and each value might contain an `interactionType` flag field containing the value 'Production' (if the date/place is for the object's creation).  
+
+```json
+{
+  "spatial": [
+    {
+      "id" : "45",
+      "type" : "Place",
+      "title" : "Melbourne, Victoria, Australia",
+      "roleName": "Place designed",
+      "interactionType" : "Production",
+      "geo" : "-37.8167,144.967"
+    },
+    {
+      "id": "80110",
+      "type": "Place",
+      "title": "Australia",
+      "roleName": "Place depicted"
+    }
+  ]
+}
+```
+For example, if you wish to find only objects which were _created_ in a particular year, you will need to search for objects related to that year and _also_ filter the resulting list yourself - by selecting only the records for which the date is a creation date (has `interactionType` of `Production`) rather than some other kind of date.
+
+In the JSON-LD format, production places and dates can be found separated in `produced_by`.
+
 <a id="common"></a>
 # Common search strategies
 
@@ -65,10 +110,10 @@ The media details appear in the `hasVersion` field, but you search in the `media
 
 The returned `hasVersion` field contains one or more files, and each file contains one or more  `hasVersion` child records linking to each version of the file (e.g. thumbnail, preview).
 
-Find every record in the object endpoint that has any media (i.e. has an identifier in the media field).
+To find every record in the object endpoint that has any media (i.e. has an identifier in the media field):
 
 ```json
-GET http://data.nma.gov.au/object?media=*
+GET https://data.nma.gov.au/object?media=*
 
 [
   {
@@ -108,26 +153,126 @@ GET http://data.nma.gov.au/object?media=*
 ]
 ```
 
-Find object records containing the word ‘stone’ that also contain a media identifier.
+To find object records containing the word ‘stone’ that also contain a media identifier:
 ```json
-GET http://data.nma.gov.au/object?text=stone&media=*
+GET https://data.nma.gov.au/object?text=stone&media=*
 ```
 
-<a id="artist"></a>
-## Works by an artist
-Find every record in the object endpoint with _both_ the words `sidney` and `nolan` in the `creator` field. Note that the `+` (plus sign) represents a space.
+<a id="creator"></a>
+## Works by an artist/creator
+The `creator` field in object records contains the creator's name as well as any specific role such as "painter", "sculptor", etc.
+
+To find objects that were _designed_ by Teddy Tinling, search for every record in the object endpoint containing _all_ the words `teddy`, `tinling`, and `designer` in the `creator` field. Note that the `+` (plus sign) represents a space:
 
 ```json
-GET http://data.nma.gov.au/object?creator=sidney+nolan
+GET https://data.nma.gov.au/object?creator=teddy+tinling+designer
 ```
 
-Find every record in the object endpoint with the party record `81731` in  the `creator_id` field.
+To find objects that were _made_ by Teddy Tinling:
 
 ```json
-GET http://data.nma.gov.au/object?creator_id=81731
+GET https://data.nma.gov.au/object?creator=teddy+tinling+maker
 ```
 
-<a id="fields"></a>
+To find objects in which Teddy Tinling played _any_ creative role, just search by name:
+
+```json
+GET https://data.nma.gov.au/object?creator=teddy+tinling
+```
+
+To find objects in which party `12072` (Teddy Tinling) played any creative role, search in the `creator_id` field:
+
+```json
+GET https://data.nma.gov.au/object?creator_id=12072
+```
+
+<a id="contributor"></a>
+## Works a person contributed to
+The `contributor` field in object records contains the names of people who contributed to the object somehow without being its 'creator'.
+
+To search for objects in which Pope John Paul II was a contributor, search for every record in the object endpoint containing _all_ the words `Pope`, `John`, `Paul`, `II` in the `contributor` field. Note that the `+` (plus sign) represents a space:
+
+```json
+GET https://data.nma.gov.au/object?contributor=Pope+John+Paul+II
+```
+
+As with the `creator` search field, the contributor field may include the role of the contributor (such as "user" or "owner"), though it's often just "associated person".
+
+<a id="place"></a>
+## Searching by place
+The `spatial` field in object records contains the names of places associated with the object and how those places are associated (such as where it was "collected").
+
+To find objects associated with the Queensland locality Springsure, search for every record in the object endpoint containing the word Springsure in the `spatial` field:
+
+```json
+GET https://data.nma.gov.au/object?spatial=springsure
+```
+
+To find objects _collected_ in Springsure, you can include the word "collected" in your search:
+
+```json
+GET https://data.nma.gov.au/object?spatial=collected+Springsure
+```
+
+To find objects associated with the place `1826` (Springsure), search the `spatial_id` field:
+
+```json
+GET https://data.nma.gov.au/object?spatial_id=1826
+```
+
+<a id="date"></a>
+## Searching by date
+
+(Date fields are discussed in more detail below.)
+
+The `temporal` field in object records contains the dates of events associated with the object and how those events are associated (such as creation, when the object changed hands, or when it was first exhibited publicly).
+
+There is an extra searchable `temporal_date` field that contains the date encoded as a _range_ of dates, which may cover a single day, or may cover a year or more, depending on the type of event and how precisely the details of the event are known to the Museum.
+
+Typically you would be interested in a particular date, and you would search for objects where your date fell within the objects' date ranges.
+
+```json
+{
+  "temporal" : [
+    {
+      "type" : "Event",
+      "title" : "1768 - 1771",
+      "startDate" : "1768",
+      "endDate" : "1771",
+      "roleName" : "Date of voyage"
+    },
+    {
+      "type" : "Event",
+      "title" : "- 20 February 1923",
+      "endDate" : "1923-02-20",
+      "roleName" : "Date collected",
+      "description" : "Collected before February 1923"
+    }
+  ]
+}
+```
+
+To find objects relating to the year 1769, search for every record in the object endpoint containing 1769 in the `temporal_date` field:
+
+Note that the results of this query will include records which are missing a start date and whose end date falls after 1769 (i.e. objects which have a date range such as '1923'). To exclude objects which are missing start or end dates, you will need to filter the data you have retrieved to exclude records with no `startDate` or `endDate` field within their temporal object.
+
+```json
+GET https://data.nma.gov.au/object?temporal_date=1769
+```
+
+To find every record in the object endpoint that is associated with the date 17 July 2000:
+
+```json
+GET https://data.nma.gov.au/object?temporal_date=2000-07-18
+```
+
+To find every record in the object endpoint that is associated with any date between 1914 and 1918 (inclusive) (note that the `+` (plus sign) represents a space):
+
+```json
+GET https://data.nma.gov.au/object?temporal_date=[1914+TO+1918]
+```
+
+<a id="searchable-fields"></a>
 # Searchable fields
 
 | Endpoint | Field | Searches over... |
@@ -190,7 +335,7 @@ Date search fields can also be specified as _ranges_. To retrieve resources belo
 |                   | `modified_date` | The date at which the web API resource's _primary_ data source was last updated.
 | `/object` | `temporal_date` | The date of an event in the life of an object; it may be the date the object was created, or acquired, or exhibited, or any other kind of date.
 
-<a id="measurements"></a>
+<a id="measurement-fields"></a>
 ## Measurements
 
 The following fields are used to query for objects with particular measurements. Numeric fields can be searched either for an exact value, or more usefully, for a matching _range_. Ranges are specified by giving a low and a high value separated by `+TO+`, and surrounded by square brackets. For example, to search for objects exactly 5mm high, use the query `/object?height=5&unitText=mm`. To search for objects whose height is in the range 5 to 10mm, use the query `/object?height=[5+TO+10]&unitText=mm`
@@ -208,13 +353,13 @@ The following fields are used to query for objects with particular measurements.
 Dimensions can be combined, as in this search for very small dogs (items called `dog` which are small enough to fit inside a 100mm cube):
 <https://data.nma.gov.au/object?title=dog&length=[0+TO+100]&width=[0+TO+100]&height=[0+TO+100]&unitText=mm>
 
-<a id="reverse"></a>
+<a id="reverse-fields"></a>
 ## Reverse-searchable fields
 
 These fields only search over record IDs to discover known-related records. For example, if you have a person's party ID `12473`, you can search for that ID in the `creator_id` field to find all collection items that this person created.
 
 ```json
-GET http://data.nma.gov.au/object?creator_id=12473
+GET https://data.nma.gov.au/object?creator_id=12473
 ```
 
 | Endpoint | Field | Use a.. | To retrieve... |
