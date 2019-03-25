@@ -1,3 +1,18 @@
+On this page:
+* [Copyright](#copyright)
+* [API usage](#usage)
+    * [API Explorer](#explorer)
+    * [Accessing the API](#access)
+    * [Endpoints](#endpoints)
+    * [Rate limiting](#rate-limiting)
+    * [API keys](#key)
+* [Responses](#responses)
+    * [Data formats](#data-formats)
+    * [Sample data](#sample)
+* [Searching](#searching)
+    * [Pagination](#pagination)
+    * [Sorting](#sorting)
+
 # Collection API
 
 The National Museum of Australia's Collection API gives access to over 80,000 object records in the
@@ -6,6 +21,7 @@ Museum's collection including 20,000 images that are either in the Public Domain
 ### Warning
 The API contains names and images of deceased Aboriginal and Torres Strait Islander people. Some older records contain images and terms that are now considered inappropriate and do not reflect the views of the National Museum.
 
+<a id="copyright"></a>
 ### Copyright
 
 #### Data
@@ -23,14 +39,17 @@ The Museum does not own copyright for all digital images or media in the API. Ea
 
 If no media rights or licence is specified, then the media's copyright is [All Rights Reserved](http://rightsstatements.org/vocab/InC/1.0/) and the media may *not* be used without permission of the copyright holder.
 
+<a id="usage"></a>
 # Basic API usage
 
+<a id="explorer"></a>
 ## Collection API explorer
 
 The best way to learn about our Collection API is to play with the Collection API Explorer. It shows you the available search options and builds an API URL for you. 
 
 [Collection API Explorer](http://www.nma.gov.au/collections/our-apis/api-explorer)
 
+<a id="access"></a>
 ## Access
 
 You can use the API directly in your application or web browser without authentication:
@@ -43,10 +62,12 @@ so you can view the API response directly in your browser, for example JSONView 
 [Firefox](https://addons.mozilla.org/en-US/firefox/addon/jsonview/) |
 [Safari](https://extensions.apple.com/details/?id=com.acrogenesis.jsonview-56Q494QF3L).)
 
+<a id="rate-limiting"></a>
 ### Rate limiting
 
 The API is usable without authentication in small to medium applications - up to 1 request per second. Contact us if you need an API key for higher performance.
 
+<a id="key"></a>
 ### Using an API key
 
 The API can be accessed using an API key, which provides two advantages to the user:
@@ -61,6 +82,7 @@ There are two ways to use an API key:
 
 [Register for an API key](http://www.nma.gov.au/collections/our-apis/register)
 
+<a id="endpoints"></a>
 ## API endpoints
 
 ##### Museum content
@@ -75,8 +97,10 @@ There are two ways to use an API key:
 
 Note: Museum content records (from `/object` and `/narrative`) include enough details for the basic display of collection items and their images, creators, names, places, etc. If you need more details you can make extra calls to the other endpoints.
 
+<a id="responses"></a>
 ## Responses
 
+<a id="data-formats"></a>
 ### Data formats
 
 Each API endpoint provides two data formats:
@@ -96,6 +120,7 @@ Each API endpoint provides two data formats:
 * Use HTTP request header: `Accept: application/ld+json`
 * For debugging use query parameter: `?format=json-ld`
 
+<a id="sample"></a>
 ### Data object samples
 
 #### Object
@@ -357,6 +382,7 @@ type  | string | The entity type | `object`, `party` |
 title | string | The entity label  | `Bark canoe` |
 _meta | object | Metadata record attributes | `{modified:"2018-04-20"}` |
 
+<a id="searching"></a>
 # Searching
 
 Specify your query terms in the `text` query string parameter.
@@ -462,6 +488,7 @@ Result-Count: 2410
 }
 ```
 
+<a id="pagination"></a>
 ### Pagination
 
 You can retrieve large result sets in chunks by making multiple requests to retrieve
@@ -484,6 +511,7 @@ Link: <object?text=bark&offset=50&limit=10>; rel=next
 
 See [Harvesting in bulk from the Collection API](Harvesting-in-bulk-from-the-Collection-API) for more about retrieving multiple pages of data.
 
+<a id="sorting"></a>
 ### Sorting
 
 Search query results are presented in relevance order (the closest matches appear first).
