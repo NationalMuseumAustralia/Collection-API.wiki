@@ -1,5 +1,6 @@
 On this page:
 * [Copyright](#copyright)
+* [Feedback and inquiries](#feedback)
 * [API usage](#usage)
     * [API Explorer](#explorer)
     * [Accessing the API](#access)
@@ -39,6 +40,11 @@ The Museum does not own copyright for all digital images or media in the API. Ea
 
 If no media rights or licence is specified, then the media's copyright is [All Rights Reserved](http://rightsstatements.org/vocab/InC/1.0/) and the media may *not* be used without permission of the copyright holder.
 
+<a id="feedback"></a>
+# Feedback and inquiries
+
+We welcome your feedback and questions. You can join our [user forum on GitHub](https://github.com/NationalMuseumAustralia/Collection-API/issues), or email api@nma.gov.au
+
 <a id="usage"></a>
 # Basic API usage
 
@@ -70,20 +76,32 @@ The API is usable without authentication in small to medium applications - up to
 <a id="key"></a>
 ### Using an API key
 
-The API can be accessed using an API key, which provides two advantages to the user:
+The API can be accessed using an API key:
 
 * Rate limiting is not applied when using an API key
-* An "internal" API key allows access to certain information restricted to public users
-
-There are two ways to use an API key:
-
-* The API key can be included as a parameter in the request URI, like so: `https://data.nma.gov.au/object/14693&apikey=XXXXX`; this is a convenience for testing requests using a browser.
-* The recommended way to use an API key from code is to include the key as the value of an HTTP request header whose name is `apikey`.
+* An ‘internal’ API key allows access to certain information restricted to public users
 
 [Register for an API key](http://www.nma.gov.au/collections/our-apis/register)
 
+There are two ways to use an API key:
+
+1. Include the key as the value of an `apikey` HTTP request header (recommended)
+
+```
+GET https://data.nma.gov.au/object/14693
+apikey: XXXXXX
+```
+
+2. Include the key as a parameter in the request URI. This is a convenience for testing requests using a browser, we do not recommend using the apikey query parameter in production.
+
+```
+https://data.nma.gov.au/object/14693&apikey=XXXXX
+```
+
 <a id="endpoints"></a>
 ## API endpoints
+
+Museum content records (from `/object` and `/narrative`) include enough details for the basic display of collection items and their images, creators, names, places, etc. If you need more details you can make extra calls to the other endpoints.
 
 ##### Museum content
 * [`/object`](https://data.nma.gov.au/object?title=*) - the museum catalogue plus images/media
@@ -94,8 +112,6 @@ There are two ways to use an API key:
 * [`/place`](https://data.nma.gov.au/place?title=*) - locations associated with collection items
 * [`/collection`](https://data.nma.gov.au/collection?title=*) - sub-collections within the museum catalogue
 * [`/media`](https://data.nma.gov.au/media?id=*) - images and other media associated with collection items
-
-Note: Museum content records (from `/object` and `/narrative`) include enough details for the basic display of collection items and their images, creators, names, places, etc. If you need more details you can make extra calls to the other endpoints.
 
 <a id="responses"></a>
 ## Responses
