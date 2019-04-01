@@ -6,5 +6,5 @@
 
 [Harvesting in Bulk](https://github.com/NationalMuseumAustralia/Collection-API/wiki/Harvesting-in-bulk-from-the-Collection-API)
 
-[Technical specification](https://github.com/NationalMuseumAustralia/Collection-API/wiki/Collection-API---Technical-Specification)
+
 
