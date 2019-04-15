@@ -4,10 +4,12 @@ On this page:
     * [Retrieving objects by date, place, or party](#objects)
 * [Common search strategies](#common)
     * [Objects with media/images](#media)
+    * [Media can be used commercially](#commercial)
     * [Works by an artist/creator](#creator)
     * [Works a person contributed to](#contributor)
     * [Searching by place](#place)
     * [Searching by date](#date)
+    * [Modified since a date](#modified)
 * [Searchable fields](#searchable-fields)
     * [Date fields](#date-fields)
     * [Measurements](#measurement-fields)
@@ -158,6 +160,16 @@ To find object records containing the word ‘stone’ that also contain a media
 GET https://data.nma.gov.au/object?text=stone&media=*
 ```
 
+<a id="commercial"></a>
+## Media can be used commercially
+To find every record in the object endpoint that has media with rights that allow that media to be used commercially (i.e. a Creative Commons Attribution-ShareAlike licence):
+
+```json
+GET https://data.nma.gov.au/object?rights=by-sa
+```
+
+For the full list of media rights and licence types used, see the [Copyright section in Getting started](Getting-started#copyright).
+
 <a id="creator"></a>
 ## Works by an artist/creator
 The `creator` field in object records contains the creator's name as well as any specific role such as "painter", "sculptor", etc.
@@ -270,6 +282,17 @@ To find every record in the object endpoint that is associated with any date bet
 
 ```json
 GET https://data.nma.gov.au/object?temporal_date=[1914+TO+1918]
+```
+
+<a id="modified"></a>
+## Modified since a date
+
+(Date fields are discussed in more detail below.)
+
+To find every record in the object endpoint that has been modified by museum staff since (the beginning of) March 2007 (note that the `+` (plus sign) represents a space, and the year 2999 represents 'no end date'):
+
+```json
+GET https://data.nma.gov.au/object?modified_date=[2007-03+TO+2999]
 ```
 
 <a id="searchable-fields"></a>
