@@ -1,6 +1,6 @@
 # **National Museum of Australia Collections API ![](http://www.nma.gov.au/__data/assets/image/0006/511458/logo-nma-footer-v3.png)**
 
-As the National Museum of Australia, we are committed to giving easy and open access to our online collections. We have released many of our images under Creative Commons licences and are providing open metadata access via our Collections API.
+At the National Museum of Australia, we are committed to giving easy and open access to our online collections. We have released many of our images under Creative Commons licences and are providing open metadata access via our Collection API.
 
 To get started quickly see our [Getting Started](Getting-started) guide, or jump straight into the [API Explorer](https://www.nma.gov.au/about/our-collection/our-apis/collection-explorer).
 
