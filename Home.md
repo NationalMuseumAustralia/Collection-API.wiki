@@ -2,7 +2,7 @@
 
 As the National Museum of Australia, we are committed to giving easy and open access to our online collections. We have released many of our images under Creative Commons licences and are providing open metadata access via our Collections API.
 
-To get started quickly see our [Getting Started](Getting-started) guide, or jump straight into the [API Explorer](http://nma.conaltuohy.com/apiexplorer.html).
+To get started quickly see our [Getting Started](Getting-started) guide, or jump straight into the [API Explorer](https://www.nma.gov.au/about/our-collection/our-apis/collection-explorer).
 
 To report a bug, request an enhancement, or make an encouraging comment, see the [list of issues](https://github.com/Conal-Tuohy/NMA-API/issues) at our GitHub repository, and post a new issue or comment on an existing issue (NB you will need to log in to GitHub).
 
